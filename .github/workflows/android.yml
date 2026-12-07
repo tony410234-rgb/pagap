@@ -9,8 +9,7 @@ jobs:
     env:
       APP_ID: com.tony410234.pagap
       APP_NAME: 파갑
-      # 게임이 올라가 있는 GitHub Pages 주소 (앱이 실행될 때마다 여기서 최신 게임을 불러와요)
-      GAME_URL: https://tony410234-rgb.github.io/pagap/
+      # 게임 파일(index.html 등)은 앱 안에 함께 들어가요. 게임을 고치면 이 빌드를 다시 돌려 새 버전을 올려야 해요.
     steps:
       - uses: actions/checkout@v4
 
@@ -23,16 +22,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: 게임 파일 준비
+      - name: 게임 파일 준비 (앱 안에 넣기)
         run: |
           mkdir -p cap/www
-          cp index.html manifest.json sw.js icon-*.png cap/www/
-          cat > cap/www/offline.html <<'HTML'
-          <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-          <style>body{margin:0;height:100vh;display:grid;place-items:center;background:#140a10;color:#f3e6cc;font-family:sans-serif;text-align:center}button{margin-top:18px;padding:14px 28px;border-radius:12px;border:0;background:#e0603a;color:#fff;font-size:17px;font-weight:700}</style></head>
-          <body><div><h2>인터넷 연결이 필요해요</h2><p>처음 실행할 때 한 번만 연결하면<br>그다음부터는 오프라인에서도 할 수 있어요.</p><button onclick="location.href='${GAME_URL}'">다시 시도</button></div></body></html>
-          HTML
-          sed -i "s#\${GAME_URL}#$GAME_URL#" cap/www/offline.html
+          cp index.html manifest.json icon-*.png cap/www/
+          ls -la cap/www
 
       - name: Capacitor 안드로이드 프로젝트 만들기
         working-directory: cap
@@ -40,7 +34,7 @@ jobs:
           npm init -y >/dev/null
           npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/app@8
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
-          node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.server={url:process.env.GAME_URL,errorPath:'offline.html'};require('fs').writeFileSync(f,JSON.stringify(c,null,2));console.log(c)"
+          cat capacitor.config.json
           npx cap add android
           npx cap sync android
 
