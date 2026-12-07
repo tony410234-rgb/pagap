@@ -554,6 +554,37 @@ html{background:#140a10}
 .rift{position:absolute;left:8%;top:5%;width:52%;height:17%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,170,255,.7),rgba(150,50,230,.45) 40%,rgba(60,10,110,.18) 65%,transparent 72%);animation:riftp 3.4s ease-in-out infinite;will-change:opacity}
 .rift i{position:absolute;left:24%;right:24%;top:40%;bottom:40%;border-radius:50%;background:#12031e;box-shadow:0 0 0 2px #e6a6ff,0 0 14px #c86aff}
 @keyframes riftp{50%{opacity:.7}}body.lite .rift{animation:none}
+.inkwipe{position:fixed;inset:0;z-index:120;pointer-events:none;will-change:transform}.inkwipe svg{width:140%;height:100%;display:block;margin-left:-40%}
+.bintro.ink2{background:radial-gradient(circle,rgba(20,10,10,.6),rgba(0,0,0,.94))}
+.bintro.ink2 .lb,.bintro.ink2 .bglow{display:none}
+.bintro.ink2 .isl{position:absolute;left:-10%;right:-10%;height:22%;background:#0b0909;will-change:transform}
+.bintro.ink2 .isl.a{top:0;transform:skewY(-5deg);transform-origin:left;animation:isla .45s cubic-bezier(.2,.9,.3,1) both;border-bottom:3px solid #c8202a}
+.bintro.ink2 .isl.b{bottom:0;transform:skewY(-5deg);transform-origin:right;animation:islb .45s cubic-bezier(.2,.9,.3,1) both;border-top:3px solid #c8202a}
+.bintro.ink2.west .isl.a{border-bottom-color:#b06aff}.bintro.ink2.west .isl.b{border-top-color:#b06aff}
+@keyframes isla{from{transform:translateX(-100%) skewY(-5deg)}}@keyframes islb{from{transform:translateX(100%) skewY(-5deg)}}
+.bintro.ink2 .bsplat{position:absolute;width:min(92vw,440px);aspect-ratio:1;animation:bsp .5s cubic-bezier(.2,1.3,.4,1) both}
+.bintro.ink2 .bsplat svg{width:100%;height:100%}@keyframes bsp{from{transform:scale(.1) rotate(-30deg);opacity:0}}
+.bintro.ink2 .bspr{position:relative;filter:none}
+.bintro.ink2 .btxt b{font-family:'Black Han Sans',serif;color:#fff4e0;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #c8202a}
+.bintro.ink2.west .btxt b{text-shadow:4px 4px 0 #8a3aff}
+.bintro.ink2 .btxt small{color:#e8c890}
+.bintro.ink2 .btxt em{display:block;font-style:normal;font-weight:800;color:#c8b0ff;letter-spacing:2px;margin-top:4px;font-size:13px}
+.bintro.ink2 .bseal{position:absolute;right:9%;top:24%;width:64px;height:64px;display:grid;place-items:center;font:900 40px serif;color:#fff;background:#c8202a;border:3px solid #fff2e0;border-radius:8px;transform:rotate(10deg);box-shadow:0 0 0 3px #c8202a;animation:bseal .5s .7s cubic-bezier(.2,1.5,.4,1) both}
+.bintro.ink2.west .bseal{background:#6a2ac8;box-shadow:0 0 0 3px #6a2ac8}
+@keyframes bseal{from{transform:rotate(10deg) scale(3);opacity:0}}
+/* 직업별 공격 동작 */
+#pl[data-h=ranger].h-atk .spr{animation:hbow .5s ease-out!important}@keyframes hbow{25%{transform:translateX(-14px) rotate(-4deg)}45%{transform:translateX(-18px) rotate(-5deg) scaleX(1.04)}60%{transform:translateX(6px) rotate(2deg)}}
+#pl[data-h=rogue].h-atk .spr{animation:hdash .38s cubic-bezier(.5,0,.2,1)!important}@keyframes hdash{20%{transform:translateX(-10px) scaleX(.9)}45%{transform:translateX(120px) skewX(-14deg);opacity:.4}60%{transform:translateX(90px) skewX(6deg);opacity:1}}
+#pl[data-h=berserker].h-atk .spr{animation:hslam .55s cubic-bezier(.4,0,.3,1)!important}@keyframes hslam{25%{transform:translate(20px,-34px) rotate(-12deg) scale(1.05)}50%{transform:translate(64px,6px) rotate(10deg) scale(1.1,.9)}65%{transform:translate(60px,0) rotate(6deg) scale(1)}}
+#pl[data-h=alchemist].h-atk .spr,#pl[data-h=tamer].h-atk .spr{animation:hthrow .45s ease-out!important}@keyframes hthrow{30%{transform:translateX(-12px) rotate(-10deg)}55%{transform:translateX(20px) rotate(12deg)}}
+#pl[data-h=mage].h-atk .spr,#pl[data-h=cleric].h-atk .spr,#pl[data-h=summoner].h-atk .spr{animation:hfloat .5s ease-out!important}@keyframes hfloat{35%{transform:translateY(-22px) scale(1.06)}60%{transform:translate(14px,-16px) rotate(4deg)}}
+/* 카드 등급 연출 */
+body.ink .card.up{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px #ffe27a,inset 0 0 0 6px var(--ink),inset 0 0 14px rgba(255,210,90,.45),0 6px 10px rgba(0,0,0,.5)!important}
+body.ink .card.up .art{position:relative}body.ink .card.up .art::before{content:"強";position:absolute;left:3px;top:3px;z-index:3;display:grid;place-items:center;width:17px;height:17px;border-radius:4px;background:#c8962a;color:#fff;font:900 11px serif;box-shadow:0 0 0 1.5px #3a2410}
+body.ink .card.r-r .cn{position:relative;overflow:hidden}
+body.ink .card.r-r .cn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,180,.55),transparent);animation:rsh 3.2s ease-in-out infinite;will-change:transform}
+@keyframes rsh{0%,60%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+body.lite .card.r-r .cn::after{display:none}
 </style><style id="thInk">/* ===== 미리보기: 수묵화 & 네온 다크 무협 ===== */
 :root{--ink:#14110f;--hanji:#efe3c6;--ver:#d8301c;--jade:#2ac8a0;--goldl:#d8b060}
 body{background:#0c0a09!important}
@@ -2959,7 +2990,7 @@ voidk:{n:'서역 마왕',wn:'데몬 로드',a:4,boss:1,hp:[320,320],seq:1,ai:[{b
 fallen:{n:'검은 날개 선녀',wn:'폴른 엔젤',a:4,boss:1,hp:[310,310],seq:1,ai:[{d:9,c:3},{b:18,s:3},{d:14,weak:2,vul:2},{h:25,b:12},{d:38}]}
 });
 ELITES.push('vknight','gwarden');BOSSES.push('voidk','fallen');
-Object.assign(BTIT,{voidk:'모든 빛을 삼키는 자',fallen:'하늘에서 추방된 자'});
+Object.assign(BTIT,{voidk:'서역의 문을 연 마왕',fallen:'하늘에서 쫓겨난 서역의 천사'});
 MOT.fly.push('veye','harpy','stormel','fallen');MOT.cast.push('voidk');MOT.slam.push('gwarden');(MOT.charge||MOT.slam).push('vknight');MOT.shoot.push('vspawn');
 Object.assign(AREAS,{
 void:{act:4,n:'마왕의 균열',boss:'voidk',enc:[[['vspawn'],['veye','veye'],['vspawn','veye'],['wraith','veye'],['dsorc','veye']],[['vspawn','vspawn'],['veye','veye','veye'],['vspawn','dsorc'],['vknight'],['reaper','veye'],['vspawn','wraith']],['vknight','reaper','hydra']],bg:'void',th:'av',tc:'none'},
@@ -3732,7 +3763,7 @@ function classFx(t,c){if(RM||!t)return;try{const b=fxBox(t);if(!b)return;const h
 {const tal=(x,y,r=-6)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0L9 0L9 19L0 19Z" fill="#f4d860" stroke="#16101c" stroke-width=".9"/><path d="M4.5 2L4.5 17M2 4.5L7 4.5M2 9L7 8M1.6 13C3.4 11 5.4 15 7.4 12" stroke="#c81a0a" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`,
  gat=(x,y)=>`<g stroke="#000" stroke-width=".9"><path d="M${x-7} ${y}C${x-7} ${y-11} ${x+7} ${y-11} ${x+7} ${y}Z" fill="#1a1620"/><ellipse cx="${x}" cy="${y}" rx="22" ry="3.6" fill="#3a3448" fill-opacity=".85"/><path d="M${x-21} ${y+1}C${x-8} ${y+4} ${x+8} ${y+4} ${x+21} ${y+1}" stroke="#8a84a0" stroke-width="1" fill="none"/><path d="M${x-6} ${y-2}C${x-2} ${y-4} ${x+2} ${y-4} ${x+6} ${y-2}" stroke="#c8202a" stroke-width="1.4" fill="none"/></g>${[...Array(7)].map((_,i)=>`<circle cx="${x+9+i*.6}" cy="${y+3+i*3}" r="1.2" fill="#e8d8a0" stroke="none"/>`).join('')}`,
  horn=(x,y,h=12,l=0)=>`<path d="M${x-3} ${y}C${x-2} ${y-h*.6} ${x+l} ${y-h} ${x+l+1} ${y-h}C${x+2} ${y-h*.6} ${x+3} ${y-2} ${x+3} ${y}Z" fill="#f0e8d8" stroke="#16101c" stroke-width="1.1"/>`;
- const OV={skel:tal(45.5,18),archer:tal(43.5,25),lich:tal(45.5,31,4),reaper:gat(48,23),goblin:horn(47,23,12,2),ogre:horn(51,23,13,1),gking:horn(33,28,12,-6)+horn(67,28,12,6),sknight:tal(41.5,28,-4)+`<circle cx="77" cy="62" r="7" fill="#1a5ad8" stroke="#16101c" stroke-width="1"/><path d="M77 55A7 7 0 0 1 77 69A3.5 3.5 0 0 1 77 62A3.5 3.5 0 0 0 77 55Z" fill="#d8202a"/>`};
+ const OV={witch:`<path d="M10 29C6 14 24 0 46 0C70 0 86 14 80 29C70 23 22 23 10 29Z" fill="#1c1418" stroke="#16101c" stroke-width="1.2"/><path d="M16 22C22 12 34 7 46 7M50 6C62 7 72 12 76 20" stroke="#4a3a44" stroke-width="2" fill="none"/><ellipse cx="46" cy="5" rx="12" ry="7" fill="#1c1418" stroke="#16101c" stroke-width="1.2"/><path d="M28 6L66 4" stroke="#e8b84a" stroke-width="2.4" stroke-linecap="round"/><circle cx="66" cy="4" r="2.4" fill="#c8202a" stroke="#16101c" stroke-width=".8"/>${[[22,20,'#b04ae0'],[30,15,'#7ae05a'],[70,18,'#b04ae0'],[62,13,'#e84a8a']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-2.6" rx="1.8" ry="2.8" fill="${c}" transform="rotate(${r})"/>`).join('')}<circle r="1.3" fill="#ffe066"/></g>`).join('')}`,skel:tal(45.5,18),archer:tal(43.5,25),lich:tal(45.5,31,4),reaper:gat(48,23),goblin:horn(47,23,12,2),ogre:horn(51,23,13,1),gking:horn(33,28,12,-6)+horn(67,28,12,6),sknight:tal(41.5,28,-4)+`<circle cx="77" cy="62" r="7" fill="#1a5ad8" stroke="#16101c" stroke-width="1"/><path d="M77 55A7 7 0 0 1 77 69A3.5 3.5 0 0 1 77 62A3.5 3.5 0 0 0 77 55Z" fill="#d8202a"/>`};
  for(const k in OV)if(SP[k])SP[k]=SP[k].replace(/<\/svg>$/,OV[k]+'</svg>')}
 /* ---- v43 처치 시 봉인 도장 ---- */
 {const _ko=koFx;koFx=function(id,x,y,dl){_ko(id,x,y,dl);if(RM||!document.body||!document.body.classList.contains('ink'))return;try{const s=spawn('stampx',x,y,`<svg viewBox="0 0 100 100" width="110" height="110"><rect x="10" y="10" width="80" height="80" rx="6" fill="none" stroke="#d8201a" stroke-width="6"/><rect x="18" y="18" width="64" height="64" fill="#d8201a" opacity=".12" stroke="none"/><text x="50" y="47" text-anchor="middle" font-size="30" font-weight="900" fill="#d8201a" font-family="serif">封</text><text x="50" y="78" text-anchor="middle" font-size="30" font-weight="900" fill="#d8201a" font-family="serif">印</text></svg>`);anim(s,[{transform:'translate(-50%,-50%) rotate(-10deg) scale(2.2)',opacity:0},{transform:'translate(-50%,-50%) rotate(-10deg) scale(.95)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) rotate(-10deg) scale(1)',opacity:.95,offset:.75},{transform:'translate(-50%,-50%) rotate(-10deg) scale(1.08)',opacity:0}],1200,(dl||0)+380,'cubic-bezier(.2,1.4,.4,1)')}catch(_){}}}
@@ -3918,6 +3949,34 @@ ${[[30,170],[44,196],[16,206]].map(([x,y])=>[...Array(6)].map((_,j)=>`<path d="M
  const _sb=startBattle;startBattle=function(...a){const r=_sb.apply(this,a);try{if(B){if(has('hgrail'))setTimeout(()=>{try{if(B)heal(6);render()}catch(_){}},600);if(has('gmask'))B.en.forEach(e=>st(e,'vul',1))}}catch(_){}return r};
  const _pt=playerTurn;playerTurn=function(...a){const r=_pt.apply(this,a);try{if(B&&has('dscale')){B.p.block+=3;render()}}catch(_){}return r};
  const _ko=koFx;koFx=function(...a){const r=_ko.apply(this,a);try{if(B&&has('bfeath')&&B.p.hp>0)heal(3)}catch(_){}return r}}
+
+/* ===== v49 국악 효과음 ===== */
+{const _sfx=sfx;const G={
+ card(f,t){tone(f,t,74,.2,'sawtooth',.045,.002,0,1700);tone(f,t,86,.08,'triangle',.02,.002)},
+ block(f,t){tone(f,t,79,.08,'sine',.18,.001,-3);tone(f,t+.002,91,.03,'sine',.06,.001)},
+ hit(f,t){tone(f,t,40,.32,'sine',.36,.002,-7);noise(f,t,.06,.16,700,'lowpass');tone(f,t,64,.05,'triangle',.05,.001)},
+ coin(f,t){[0,.055].forEach((d,i)=>{tone(f,t+d,98+i*3,.09,'square',.022,.001,0,7000);noise(f,t+d,.03,.06,6000,'highpass')})},
+ heal(f,t){[69,72,74,76,81].forEach((m,i)=>tone(f,t+i*.055,m,.35,'sawtooth',.03,.002,0,2200))},
+ mana(f,t){[88,95,100].forEach((m,i)=>tone(f,t+i*.08,m,.7,'sine',.05,.002))},
+ turn(f,t){[0,.11].forEach(d=>{tone(f,t+d,86,.09,'square',.025,.001,0,4000);tone(f,t+d,92,.09,'square',.018,.001,0,4000)})},
+ click(f,t){tone(f,t,84,.035,'sine',.1,.001,-2)},
+ err(f,t){tone(f,t,45,.14,'sine',.28,.002,-3);tone(f,t+.12,43,.16,'sine',.24,.002,-3)},
+ buff(f,t){tone(f,t,69,.35,'sawtooth',.04,.03,5,1500);tone(f,t+.12,76,.3,'sawtooth',.03,.03,0,1500)},
+ debuff(f,t){tone(f,t,74,.45,'sawtooth',.04,.03,-5,1200)},
+ relic(f,t){[84,88,91,96].forEach((m,i)=>tone(f,t+i*.07,m,.8,'sine',.06,.002));tone(f,t,43,1.2,'sine',.12,.01,-1)}};
+ sfx=function(n){try{if(G[n]&&AU.ctx&&OPT.sfx&&OPT.mstyle!=='trad'){const c=AU.ctx,t=c.currentTime;if(AU.last[n]&&t-AU.last[n]<.045)return;AU.last[n]=t;return G[n](AU.fx,t)}}catch(_){}return _sfx(n)}}
+/* ===== v49 먹물 화면 전환 ===== */
+{let lastK=null;const _r=render;render=function(){const k=S?(S.scr==='battle'?'b':S.scr):M;const r=_r.apply(this,arguments);try{if(lastK!==null&&k!==lastK&&!RM&&document.body&&document.body.classList.contains('ink'))inkWipe();}catch(_){}lastK=k;return r};
+ globalThis.inkWipe=function(){const o=document.createElement('div');o.className='inkwipe';o.innerHTML=`<svg viewBox="0 0 140 100" preserveAspectRatio="none"><path d="M0 0L100 0C104 8 98 14 106 22C112 30 102 38 108 46C114 56 100 62 108 72C114 82 102 90 106 100L0 100Z" fill="#0b0909"/><path d="M100 0C104 8 98 14 106 22C112 30 102 38 108 46C114 56 100 62 108 72C114 82 102 90 106 100" fill="none" stroke="#2a2024" stroke-width="3"/>${[[112,18,2.6],[118,40,1.8],[114,64,3],[122,82,1.6],[110,90,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b0909"/>`).join('')}</svg>`;document.body.appendChild(o);o.animate([{transform:'translateX(-8%)'},{transform:'translateX(-8%)',offset:.15},{transform:'translateX(110%)'}],{duration:520,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});setTimeout(()=>o.remove(),560)}}
+/* ===== v49 수묵 보스 컷인 ===== */
+{const _bi=bossIntro;bossIntro=function(k){if(!document.body||!document.body.classList.contains('ink'))return _bi(k);try{const W=WEST.has(k),o=document.createElement('div');o.className='bintro ink2'+(W?' west':'');
+ o.innerHTML=`<div class="isl a"></div><div class="isl b"></div><div class="bsplat"><svg viewBox="0 0 200 200"><path d="M100 18C140 14 182 52 178 98C186 146 140 184 98 180C52 186 16 146 22 100C14 56 58 20 100 18Z" fill="${W?'#3a0a5a':'#3a0808'}"/>${[...Array(12)].map((_,i)=>{const a=i/12*6.28,r=88+(i%3)*8;return `<circle cx="${100+Math.cos(a)*r}" cy="${100+Math.sin(a)*r}" r="${3+(i%4)*2}" fill="${W?'#3a0a5a':'#3a0808'}"/>`}).join('')}</svg></div><div class="bspr">${SP[k]}</div><div class="btxt"><small>${BTIT[k]||'보스'}</small><b>${E[k].n}</b>${E[k].wn?`<em>${E[k].wn}</em>`:''}</div><div class="bseal">${W?'侵':'妖'}</div>`;
+ o.addEventListener('click',()=>o.remove());document.body.appendChild(o);sfx('roar');try{if(AU.ctx&&OPT.sfx)ED('jing',AU.ctx.currentTime+.05,1.2)}catch(_){}buzz(60);setTimeout(()=>o.classList.add('out'),OPT.fast?1300:2200);setTimeout(()=>o.remove(),OPT.fast?1700:2650)}catch(e){}}}
+/* ===== v49 서역 마물 첫 대면 리액션 ===== */
+{const RX={knight:['「{m}」? 서역 괴물도 칼은 들어가겠지.','저 쇳덩이는 대체 뭐냐… 방패로 받아 주마!'],mage:['어머, 「{m}」? 부적이 통할지 시험해 볼까요.','서역 마법이라… 술법으로 깨 드리죠.'],rogue:['「{m}」… 그림자로 목을 따 주지.','이국 냄새가 진하군.'],berserker:['하하! 「{m}」? 도끼맛 좀 봐라!','덩치 좋은 서역 놈이 왔구나!'],ranger:['「{m}」… 처음 보는 표적이네. 재밌겠다!','날개 달린 놈이면 더 좋고!'],cleric:['「{m}」… 사악한 기운이 서역에서 왔어요.','방울이여, 낯선 악귀를 몰아내라!'],summoner:['어머, 「{m}」? 꼬리 아홉 개로 상대해 줄게~','서역 아이들은 맛이 어떨까?'],alchemist:['「{m}」… 해부하면 좋은 약재가 나오겠군.','처음 보는 독이 있을지도 모르겠어.'],tamer:['「{m}」! 저 녀석, 꼭 길들이고 싶어!','서역 영수다! 포획망 준비!']};
+ const _sb=startBattle;startBattle=function(...a){const r=_sb.apply(this,a);try{if(B&&S&&S.tut==null){const e=B.en.find(x=>WEST.has(x.k)&&!(S.seenW||[]).includes(x.k));if(e){(S.seenW=S.seenW||[]).push(e.k);const ls=RX[S.hero]||RX.knight,t=pick(ls).replace('{m}',E[e.k].n);setTimeout(()=>{try{const pe=document.getElementById('pl');if(!pe||!B)return;const rr=pe.getBoundingClientRect(),d=document.createElement('div');d.className='bubble';d.textContent=t;d.style.left=Math.max(8,rr.left+rr.width*.15)+'px';d.style.top=(rr.top-8)+'px';$('#fx').appendChild(d);setTimeout(()=>d.remove(),2600)}catch(_){}},B.type==='boss'?3000:1600)}}}catch(_){}return r}}
+/* ===== v49 직업별 공격 동작 ===== */
+{const _hm=heroMove;heroMove=function(t){try{const el=document.getElementById('pl');if(el)el.dataset.h=S.hero}catch(_){}return _hm(t)}}
 
 function stampFx(){if(RM)return;try{const b=document.querySelector('.btn.end');if(!b)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const s=spawn('stampx',x,y,`<svg viewBox="0 0 100 100" width="120" height="120"><path d="M12 14L88 10L92 88L10 90Z" fill="none" stroke="#c8202a" stroke-width="7" opacity=".9"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="900" fill="#c8202a" font-family="serif">終</text></svg>`);anim(s,[{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.9)',opacity:0},{transform:'translate(-50%,-50%) rotate(-8deg) scale(.95)',opacity:.95,offset:.28},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1)',opacity:.85,offset:.7},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.05)',opacity:0}],620,0,'cubic-bezier(.2,1.4,.4,1)');buzz(45)}catch(_){}}
 function applyTheme(){const st=document.getElementById('thInk');if(st)st.disabled=OPT.theme==='classic';if(document.body){document.body.classList.toggle('ink',OPT.theme!=='classic');document.body.classList.toggle('lite',OPT.gfx==='low')}}
