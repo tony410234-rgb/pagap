@@ -146,11 +146,11 @@ jobs:
             -Pandroid.injected.signing.key.alias=upload \
             -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
           mkdir -p ../../out
-          cp app/build/outputs/bundle/release/app-release.aab ../../out/dragon-tower-${{ github.run_number }}.aab
-          cp app/build/outputs/apk/release/app-release.apk ../../out/dragon-tower-${{ github.run_number }}.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../../out/pagap-${{ github.run_number }}.aab
+          cp app/build/outputs/apk/release/app-release.apk ../../out/pagap-${{ github.run_number }}.apk
           rm -f app/upload.jks
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dragon-tower-app-${{ github.run_number }}
+          name: pagap-app-${{ github.run_number }}
           path: out/
