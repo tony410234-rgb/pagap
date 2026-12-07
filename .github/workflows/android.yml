@@ -60,8 +60,18 @@ jobs:
           cat > "$F" <<JAVA
           $PKG
 
+          import android.content.ContentResolver;
+          import android.content.ContentUris;
+          import android.content.ContentValues;
+          import android.database.Cursor;
+          import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.provider.MediaStore;
+          import android.util.Base64;
           import android.view.View;
+          import android.webkit.JavascriptInterface;
+          import java.io.OutputStream;
           import androidx.core.graphics.Insets;
           import androidx.core.view.ViewCompat;
           import androidx.core.view.WindowCompat;
@@ -82,6 +92,47 @@ jobs:
                       return WindowInsetsCompat.CONSUMED;
                   });
                   hideBars();
+                  getBridge().getWebView().addJavascriptInterface(new Saver(), "PagapNative");
+              }
+
+              // 게임 기록 백업 사진을 갤러리(사진/파갑 앨범)에 저장
+              public class Saver {
+                  @JavascriptInterface
+                  public String save(String b64, String name) {
+                      if (Build.VERSION.SDK_INT < 29) return "old";
+                      try {
+                          byte[] data = Base64.decode(b64, Base64.DEFAULT);
+                          ContentResolver r = getContentResolver();
+                          Uri col = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+                          String dir = "Pictures/파갑/";
+                          Uri uri = null;
+                          Cursor c = r.query(col, new String[]{MediaStore.Images.Media._ID},
+                              MediaStore.Images.Media.DISPLAY_NAME + "=? AND " + MediaStore.Images.Media.RELATIVE_PATH + "=?",
+                              new String[]{name, dir}, null);
+                          if (c != null) {
+                              if (c.moveToFirst()) uri = ContentUris.withAppendedId(col, c.getLong(0));
+                              c.close();
+                          }
+                          if (uri == null) {
+                              ContentValues v = new ContentValues();
+                              v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                              v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                              v.put(MediaStore.Images.Media.RELATIVE_PATH, dir);
+                              uri = r.insert(col, v);
+                          }
+                          if (uri == null) return "err";
+                          OutputStream o = r.openOutputStream(uri, "wt");
+                          if (o == null) return "err";
+                          o.write(data);
+                          o.close();
+                          ContentValues u = new ContentValues();
+                          u.put(MediaStore.Images.Media.DATE_MODIFIED, System.currentTimeMillis() / 1000);
+                          try { r.update(uri, u, null, null); } catch (Exception ignored) {}
+                          return "ok";
+                      } catch (Exception e) {
+                          return "err";
+                      }
+                  }
               }
 
               @Override
