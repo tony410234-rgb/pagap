@@ -702,6 +702,7 @@ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const REL=(()=>{try{if(/[?&]rel=1/.test(location.search))return true;return !!(globalThis.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}})();globalThis.REL=REL;
 const KEY='dragon-tower-run-v2',SKEY='dragon-tower-stats-v2',OKEY='dragon-tower-opt';
 const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let S=null,B=null,M='title',MOD=null,busy=false,FX=[];
@@ -1879,7 +1880,7 @@ Object.assign(VK,{shoot:'dagger',quickdraw:'dagger',pierce:'dagger',snipe:'dagge
 Object.assign(VC,{holy:'#ffe9a0',burst:'#ffe9a0',judgl:'#ffe9a0'});
 Object.assign(STL,{mark:'표식',hunt:'사냥 본능',regen:'재생'});
 /* ================= 로비 상점 · 보급품 · 개발자 모드 ================= */
-const DEV_BUILD=true; // 스토어 출시 빌드에서는 false로 바꿔요
+const DEV_BUILD=!REL; // 스토어 출시 빌드에서는 false로 바꿔요
 const ITEMS={
 potkit:{n:'단약 꾸러미',d:'다음 원정을 회복 단약 + 무작위 단약과 함께 시작',p:60,ic:'potion',c:'#3f9a5a'},
 purse:{n:'금화 주머니',d:'다음 원정 시작 금화 +100',p:70,ic:'coin',c:'#c99a1a'},
@@ -4075,7 +4076,7 @@ const AD={cap:{shard:3,revive:99,gold:99,shop:99},
   const tk=()=>{n--;const i=o.querySelector('i');if(i)i.textContent=n;if(n<=0){o.remove();AD.use(k);try{cb()}catch(e){}}else setTimeout(tk,1000)};setTimeout(tk,1000)},
  inter(){/* 전면 광고 자리: 원정 결과를 닫을 때, 첫 3판 이후, 3분 간격 — AdMob 연결 시 여기서 호출 */const now=Date.now();if(META.noads||(META.cnt&&META.cnt.runs||0)<3||now-(AD.lastI||0)<180000)return;AD.lastI=now}};
 globalThis.AD=AD;
-{const _lose=lose;lose=function(){const wb=busy;if(B&&S&&S.tut==null&&!S.revived&&!S.done&&!MOD){MOD={m:'revive',wb};busy=false;sfx('hurt');return render()}return _lose.apply(this,arguments)};
+{const _lose=lose;lose=function(){const wb=busy;if(!REL&&B&&S&&S.tut==null&&!S.revived&&!S.done&&!MOD){MOD={m:'revive',wb};busy=false;sfx('hurt');return render()}return _lose.apply(this,arguments)};
  Object.assign(A,{
   arevive(){if(!MOD||MOD.m!=='revive')return;const wb=MOD.wb;AD.show('revive',()=>{if(!B)return;S.revived=1;MOD=null;B.p.hp=Math.ceil(B.p.max*.5);B.p.block=0;fxk&&fxk('pl','buff');sfx('heal');tban('부활!','#2aa86a',1);if(wb){busy=false;playerTurn()}render()})},
   agiveup(){if(!MOD||MOD.m!=='revive')return;MOD=null;_lose()},
@@ -4113,6 +4114,12 @@ const RAR=(p,my)=>my===2?['trans','초월']:my?['myth','신화']:p>=1800?['epic'
   [0,1,2].forEach(i=>{const g=spawn('slashx',x,y,`<svg viewBox="0 0 200 200" width="260" height="260"><circle cx="100" cy="100" r="80" fill="none" stroke="${i===1?'#fff':c}" stroke-width="${6-i*1.5}"/><circle cx="100" cy="100" r="62" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 6"/></svg>`);anim(g,[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(.9)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1.5)',opacity:0}],800,i*140,'ease-out')});
   const t=spawn('stampx',x,r.top-6,`<svg viewBox="0 0 140 44" width="150" height="47"><rect x="2" y="2" width="136" height="40" rx="8" fill="#140a24" stroke="${c}" stroke-width="3"/><text x="70" y="31" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="serif" letter-spacing="3">초월 각성</text></svg>`);anim(t,[{transform:'translate(-50%,-50%) scale(1.8)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-80%) scale(1)',opacity:0}],1500,200,'ease-out');sfx('relic')}catch(_){}},B.type==='boss'?3300:700)}catch(_){}return r}}
 
+/* ===== v55 출시 버전: 미연결 결제·광고 숨김 ===== */
+{const _r=render;render=function(){const r=_r.apply(this,arguments);if(REL){try{const app=document.getElementById('app');
+ app.querySelectorAll('.adbtn,.adused').forEach(b=>{const row=b.closest('.srow');(row||b).remove()});
+ app.querySelectorAll('.srow').forEach(row=>{const t=row.textContent;if(/₩|준비 중|정식 출시 후/.test(t))row.remove()});
+ app.querySelectorAll('.panel').forEach(pn=>{const t=pn.textContent;if(/정식 출시 버전에서 열려요/.test(t)||(pn.querySelector('.ribbon')&&!pn.querySelector('.srow')&&/특별 상품|충전/.test(t)))pn.remove()});
+}catch(e){}}return r}}
 /* ===== v54 기록 백업 · 복원 (이미지 / 코드) ===== */
 {
 const BKK=[KEY,SKEY,MKEY,OKEY],BW=1080,BX=28,BS=8,BC=128,BY0=600;
