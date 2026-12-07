@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       APP_ID: com.tony410234.dragontower
-      APP_NAME: 용의 탑
+      APP_NAME: 파갑
       # 게임이 올라가 있는 GitHub Pages 주소 (앱이 실행될 때마다 여기서 최신 게임을 불러와요)
       GAME_URL: https://tony410234-rgb.github.io/dragon-tower/
     steps:
@@ -122,7 +122,7 @@ jobs:
               canvas.paste(m, ((f - inner) // 2, (f - inner) // 2), m)
               canvas.save(f'{folder}/ic_launcher_foreground.png')
           for p in glob.glob(f'{res}/values/ic_launcher_background.xml'):
-              open(p, 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#4A2230</color>\n</resources>\n')
+              open(p, 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0E0B0C</color>\n</resources>\n')
           for p in glob.glob(f'{res}/**/splash.png', recursive=True):
               w, h = Image.open(p).size
               sp = Image.new('RGBA', (w, h), (20, 10, 16, 255))
