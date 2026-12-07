@@ -10,7 +10,7 @@ jobs:
       APP_ID: com.tony410234.dragontower
       APP_NAME: 파갑
       # 게임이 올라가 있는 GitHub Pages 주소 (앱이 실행될 때마다 여기서 최신 게임을 불러와요)
-      GAME_URL: https://tony410234-rgb.github.io/dragon-tower/
+      GAME_URL: https://tony410234-rgb.github.io/pagap/
     steps:
       - uses: actions/checkout@v4
 
