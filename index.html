@@ -607,6 +607,7 @@ body.lite .card.r-r .cn::after{display:none}
 .sk .tfx{font-size:10.5px;font-weight:800;color:#e8d8ff;text-align:center;line-height:1.25}
 .mythtag,.transtag{display:none!important}
 .twk{animation:twk 1.8s ease-in-out infinite}@keyframes twk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+</style><style>.bkta{width:100%;box-sizing:border-box;min-height:110px;margin:10px 0;padding:10px;border-radius:10px;border:1px solid #4a3a3e;background:#120d0f;color:#efe4d0;font:12px/1.4 monospace;word-break:break-all}
 </style><style id="thInk">/* ===== 미리보기: 수묵화 & 네온 다크 무협 ===== */
 :root{--ink:#14110f;--hanji:#efe3c6;--ver:#d8301c;--jade:#2ac8a0;--goldl:#d8b060}
 body{background:#0c0a09!important}
@@ -1676,7 +1677,7 @@ function modalH(){if(!MOD)return'';const m=MOD.m;let title='',body='';
  else if(m==='exit'){title='게임 종료';body=`<div class="panel center"><h2>게임을 종료할까요?</h2><p class="soft">진행 상황은 자동으로 저장돼요.</p><div class="potbtn"><button class="btn big" data-a="exitgo">종료</button><button class="btn alt" data-a="mclose">계속하기</button></div></div>`}
  else if(m==='tutask'){title='환영해요!';body=`<div class="panel center"><div class="spr" style="width:120px">${heroSvg('knight','base')}</div><h2>「파갑」의 세계에 오신 걸 환영해요</h2><p class="soft">2분짜리 튜토리얼로 기본을 익히고 별조각 100개를 받으세요.</p><button class="btn big" data-a="tutstart">튜토리얼 시작</button><button class="btn ghost" data-a="tutskip">건너뛰기</button></div>`}
  else if(m==='tutdone'){title='튜토리얼 완료';body=`<div class="panel center"><span class="result-ban">완료!</span><p style="font-size:17px">별조각 <b class="gold">+100</b>을 받았어요.</p><div class="gl" style="text-align:left"><p><b>팁</b> 지도에서는 정예(해골)를 피하거나 노리며 길을 정해요.</p><p><b>팁</b> 휴식처에서는 회복하거나 카드를 강화할 수 있어요.</p><p><b>팁</b> 원정이 끝나면 별조각으로 영웅·스킨·성장을 강화해요.</p></div><button class="btn big" data-a="expsel">첫 원정 떠나기</button></div>`}
- else if(m==='opts'){title='설정';body=`<div class="tog vol"><span>배경음악</span><input type="range" min="0" max="100" step="5" value="${OPT.music?OPT.mv:0}" data-v="mv" aria-label="배경음악 음량"><b id="vmv">${OPT.music?OPT.mv:0}</b></div><div class="tog vol"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${OPT.sfx?OPT.sv:0}" data-v="sv" aria-label="효과음 음량"><b id="vsv">${OPT.sfx?OPT.sv:0}</b></div><div class="tog"><span>음악 스타일</span><button class="btn ${OPT.mstyle==='trad'?'alt':''}" data-a="mstyle">${OPT.mstyle==='trad'?'정통 국악':'힙합 국악'}</button></div><div class="tog"><span>화면 테마</span><button class="btn ${OPT.theme==='classic'?'alt':''}" data-a="theme">${OPT.theme==='classic'?'클래식 만화풍':'수묵 무협'}</button></div><div class="tog"><span>그래픽 품질</span><button class="btn ${OPT.gfx==='low'?'alt':''}" data-a="gfx">${OPT.gfx==='low'?'가볍게 (렉 줄이기)':'고화질'}</button></div><div class="tog"><span>적 턴 2배속</span><button class="btn ${OPT.fast?'':'alt'}" data-a="spd">${OPT.fast?'켜짐':'꺼짐'}</button></div>${!S?'<div class="tog"><span>튜토리얼 다시 하기</span><button class="btn alt" data-a="tutstart">시작</button></div>':''}${META.dev&&DEV_BUILD?'<div class="tog"><span>개발자 메뉴</span><button class="btn alt" data-a="devm">열기</button></div>':''}${S&&!S.done?`<div class="tog"><span>이번 원정 포기 (별조각은 받아요)</span><button class="btn alt" data-a="abandon">${MOD.sure?'정말 포기':'포기하기'}</button></div>`:''}`}
+ else if(m==='opts'){title='설정';body=`<div class="tog vol"><span>배경음악</span><input type="range" min="0" max="100" step="5" value="${OPT.music?OPT.mv:0}" data-v="mv" aria-label="배경음악 음량"><b id="vmv">${OPT.music?OPT.mv:0}</b></div><div class="tog vol"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${OPT.sfx?OPT.sv:0}" data-v="sv" aria-label="효과음 음량"><b id="vsv">${OPT.sfx?OPT.sv:0}</b></div><div class="tog"><span>음악 스타일</span><button class="btn ${OPT.mstyle==='trad'?'alt':''}" data-a="mstyle">${OPT.mstyle==='trad'?'정통 국악':'힙합 국악'}</button></div><div class="tog"><span>화면 테마</span><button class="btn ${OPT.theme==='classic'?'alt':''}" data-a="theme">${OPT.theme==='classic'?'클래식 만화풍':'수묵 무협'}</button></div><div class="tog"><span>그래픽 품질</span><button class="btn ${OPT.gfx==='low'?'alt':''}" data-a="gfx">${OPT.gfx==='low'?'가볍게 (렉 줄이기)':'고화질'}</button></div><div class="tog"><span>적 턴 2배속</span><button class="btn ${OPT.fast?'':'alt'}" data-a="spd">${OPT.fast?'켜짐':'꺼짐'}</button></div>${!S?'<div class="tog"><span>튜토리얼 다시 하기</span><button class="btn alt" data-a="tutstart">시작</button></div>':''}${!S?'<div class="tog"><span>기록 백업 · 복원</span><button class="btn" data-a="bkup">열기</button></div>':''}${META.dev&&DEV_BUILD?'<div class="tog"><span>개발자 메뉴</span><button class="btn alt" data-a="devm">열기</button></div>':''}${S&&!S.done?`<div class="tog"><span>이번 원정 포기 (별조각은 받아요)</span><button class="btn alt" data-a="abandon">${MOD.sure?'정말 포기':'포기하기'}</button></div>`:''}`}
  return `<div class="modal"><div class="in"><div class="mh"><h2 style="font-size:24px">${title}</h2><button class="btn alt" data-a="mclose">닫기</button></div>${body}</div></div>`}
 let dailyShown=false;
 let tutAsked=false;
@@ -4111,6 +4112,83 @@ const RAR=(p,my)=>my===2?['trans','초월']:my?['myth','신화']:p>=1800?['epic'
 {const _sb=startBattle;startBattle=function(...a){const r=_sb.apply(this,a);try{const sk=H[S.hero].skins.find(x=>x[0]===skinOf(S.hero));if(B&&sk&&sk[4]===2&&!RM)setTimeout(()=>{try{const el=document.getElementById('pl'),sp=el&&el.querySelector('.spr');if(!sp)return;const r=sp.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.55,c=heroFx(S.hero);
   [0,1,2].forEach(i=>{const g=spawn('slashx',x,y,`<svg viewBox="0 0 200 200" width="260" height="260"><circle cx="100" cy="100" r="80" fill="none" stroke="${i===1?'#fff':c}" stroke-width="${6-i*1.5}"/><circle cx="100" cy="100" r="62" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 6"/></svg>`);anim(g,[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(.9)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1.5)',opacity:0}],800,i*140,'ease-out')});
   const t=spawn('stampx',x,r.top-6,`<svg viewBox="0 0 140 44" width="150" height="47"><rect x="2" y="2" width="136" height="40" rx="8" fill="#140a24" stroke="${c}" stroke-width="3"/><text x="70" y="31" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="serif" letter-spacing="3">초월 각성</text></svg>`);anim(t,[{transform:'translate(-50%,-50%) scale(1.8)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-80%) scale(1)',opacity:0}],1500,200,'ease-out');sfx('relic')}catch(_){}},B.type==='boss'?3300:700)}catch(_){}return r}}
+
+/* ===== v54 기록 백업 · 복원 (이미지 / 코드) ===== */
+{
+const BKK=[KEY,SKEY,MKEY,OKEY],BW=1080,BX=28,BS=8,BC=128,BY0=600;
+const fnv=u=>{let h=0x811c9dc5;for(const b of u){h^=b;h=Math.imul(h,16777619)>>>0}return h>>>0};
+const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+const nat=()=>globalThis.PagapNative&&typeof PagapNative.save==='function';
+const inApp=()=>!!(globalThis.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+function snap(){try{if(S)save()}catch(e){}try{saveMeta()}catch(e){}const d={};BKK.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){d[k]=null}});return {v:1,t:Date.now(),d}}
+async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));let body=raw,fl=0;if(globalThis.CompressionStream){try{body=await pipe(raw,CompressionStream);fl=1}catch(e){body=raw;fl=0}}
+ const pl=new Uint8Array(1+body.length);pl[0]=fl;pl.set(body,1);const out=new Uint8Array(8+pl.length),dv=new DataView(out.buffer);dv.setUint32(0,pl.length);out.set(pl,4);dv.setUint32(4+pl.length,fnv(pl));return out}
+async function unpack(u){if(!u||u.length<9)throw 0;const dv=new DataView(u.buffer,u.byteOffset,u.length),n=dv.getUint32(0);if(n<2||n+8>u.length)throw 0;const pl=u.subarray(4,4+n);if(dv.getUint32(4+n)!==fnv(pl))throw 0;
+ let body=pl.subarray(1);if(pl[0]===1)body=await pipe(body,DecompressionStream);const o=JSON.parse(new TextDecoder().decode(body));if(!o||o.v!==1||!o.d)throw 0;return o}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const ub64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function toCode(o){return 'PAGAP1-'+b64(await pack(o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function fromCode(c){c=String(c||'').replace(/\s+/g,'');const m=c.match(/PAGAP1-([A-Za-z0-9_-]+)/);if(!m)throw 0;let s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return unpack(ub64(s))}
+const fmt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function svgImg(svg){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
+async function draw(o){const bytes=await pack(o),bits=bytes.length*8,rows=Math.ceil(bits/BC),HT=BY0+rows*BS+190;
+ const cv=document.createElement('canvas');cv.width=BW;cv.height=HT;const g=cv.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,HT);gr.addColorStop(0,'#1d1116');gr.addColorStop(.5,'#0e0b0c');gr.addColorStop(1,'#140a10');g.fillStyle=gr;g.fillRect(0,0,BW,HT);
+ g.strokeStyle='#c8323c';g.lineWidth=6;g.strokeRect(14,14,BW-28,HT-28);g.strokeStyle='rgba(240,179,106,.35)';g.lineWidth=2;g.strokeRect(26,26,BW-52,HT-52);
+ const F='"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+ g.fillStyle='#b8212c';g.fillRect(60,60,150,150);g.fillStyle='#fff3e0';g.font='bold 64px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText('破',135,103);g.fillText('甲',135,170);
+ g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#fff';g.font='900 78px '+F;g.fillText('파갑',240,130);g.fillStyle='#f0b36a';g.font='bold 40px '+F;g.fillText('기록 백업',240,190);
+ try{const im=await svgImg(heroSvg(META.sel));if(im)g.drawImage(im,BW-300,40,240,240)}catch(e){}
+ const hk=(typeof HK!=='undefined'?HK:Object.keys(H)).length,un=(META.unlocked||[]).length,sk=(META.owned||[]).length;
+ g.fillStyle='#efe4d0';g.font='34px '+F;
+ [['저장한 날짜',fmt(o.t)],['별조각',(META.shards||0).toLocaleString()+'개'],['해금한 영웅',un+' / '+hk+'명'],['모은 스킨',sk+'개']].forEach(([a,b],i)=>{const y=310+i*58;g.fillStyle='#b9a98f';g.fillText(a,70,y);g.fillStyle='#fff';g.fillText(b,330,y)});
+ g.fillStyle='#f0b36a';g.font='bold 30px '+F;g.fillText('복원: 설정 → 기록 백업·복원 → 백업 사진으로 되살리기',70,BY0-40);
+ g.fillStyle='#fff';g.fillRect(BX-12,BY0-12,BC*BS+24,rows*BS+24);g.fillStyle='#000';
+ for(let i=0;i<bits;i++)if(bytes[i>>3]>>(7-(i&7))&1)g.fillRect(BX+(i%BC)*BS,BY0+Math.floor(i/BC)*BS,BS,BS);
+ g.fillStyle='#b9a98f';g.font='28px '+F;g.fillText('이 사진을 지우거나 자르고 편집하면 복원이 안 돼요.',70,BY0+rows*BS+80);g.fillText('새 휴대폰에서도 이 사진만 있으면 기록을 되살릴 수 있어요.',70,BY0+rows*BS+124);
+ return cv}
+async function readImg(file){const url=URL.createObjectURL(file);try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+ const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;const g=cv.getContext('2d');g.drawImage(im,0,0);const r=im.naturalWidth/BW,px=g.getImageData(0,0,cv.width,cv.height).data;
+ const bit=i=>{const x=Math.round((BX+(i%BC)*BS+BS/2)*r),y=Math.round((BY0+Math.floor(i/BC)*BS+BS/2)*r);if(y>=cv.height)throw 0;const k=(y*cv.width+x)*4;return (px[k]+px[k+1]+px[k+2])/3<128?1:0};
+ const byte=n=>{let v=0;for(let j=0;j<8;j++)v=v<<1|bit(n*8+j);return v};
+ const hd=new Uint8Array(4);for(let i=0;i<4;i++)hd[i]=byte(i);const n=new DataView(hd.buffer).getUint32(0);if(n<2||n>2e6)throw 0;
+ const u=new Uint8Array(n+8);u.set(hd);for(let i=4;i<n+8;i++)u[i]=byte(i);return unpack(u)}finally{URL.revokeObjectURL(url)}}
+async function saveImg(auto){const o=snap(),cv=await draw(o),durl=cv.toDataURL('image/png'),data=durl.split(',')[1];
+ const d=new Date(o.t),p=n=>String(n).padStart(2,'0'),name=auto?'파갑_자동백업.png':`파갑_백업_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.png`;
+ if(nat()){const r=String(PagapNative.save(data,name));if(r==='ok'){META.bkt=o.t;saveMeta();return 'ok'}return r}
+ if(!inApp()){const a=document.createElement('a');a.href=durl;a.download=name;document.body.appendChild(a);a.click();a.remove();META.bkt=o.t;saveMeta();return 'dl'}
+ return 'noapp'}
+function ask(o){MOD={m:'bkup',pend:o};render()}
+globalThis.__BK={snap,pack,unpack,toCode,fromCode,draw,readImg,saveImg};
+Object.assign(A,{
+bkup(){sfx('click');MOD={m:'bkup'};render()},
+async bksave(){if(MOD)MOD.busy='저장하는 중…';render();let r;try{r=await saveImg(false)}catch(e){r='err'}if(MOD&&MOD.m==='bkup')MOD.busy=null;
+ if(r==='ok'){sfx('buff');toast('갤러리 「파갑」 앨범에 저장했어요',2400)}else if(r==='dl'){toast('백업 이미지를 내려받았어요',2200)}else if(r==='noapp'){toast('앱을 최신 버전으로 업데이트하면 갤러리 저장이 돼요',2800)}else if(r==='old'){toast('이 휴대폰에서는 갤러리 저장이 안 돼요. 백업 코드를 써 주세요',3000)}else{sfx('err');toast('저장하지 못했어요. 백업 코드를 써 주세요',2600)}render()},
+bkimg(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;try{ask(await readImg(f))}catch(e){sfx('err');toast('이 사진에서 기록을 찾지 못했어요. 자르거나 편집하지 않은 원본 백업 사진을 골라 주세요',3600)}};inp.click()},
+async bkcopy(){let c;try{c=await toCode(snap())}catch(e){return toast('코드를 만들지 못했어요',2000)}MOD={m:'bkup',code:c};render();
+ try{await navigator.clipboard.writeText(c);toast('백업 코드를 복사했어요. 카톡 나에게 보내기 등에 붙여 넣어 두세요',3200)}catch(e){const t=document.getElementById('bkta');if(t){t.focus();t.select()}toast('아래 코드를 길게 눌러 복사해 주세요',2600)}},
+bkpaste(){MOD={m:'bkup',paste:1};render()},
+async bkcode(){const t=document.getElementById('bkta');try{ask(await fromCode(t&&t.value))}catch(e){sfx('err');toast('코드가 올바르지 않아요. PAGAP1- 로 시작하는 코드를 전부 붙여 넣어 주세요',3200)}},
+bkgo(){const o=MOD&&MOD.pend;if(!o)return;try{BKK.forEach(k=>{const v=o.d[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)})}catch(e){return toast('복원하지 못했어요',2000)}sfx('buff');toast('기록을 되살렸어요!',1500);setTimeout(()=>location.reload(),700)},
+bkno(){MOD={m:'bkup'};render()},
+bkauto(){OPT.abk=OPT.abk===false;ls.set(OKEY,OPT);render()}
+});
+const _mh=modalH;modalH=function(){if(!MOD||MOD.m!=='bkup')return _mh();let body;
+ if(MOD.pend){const o=MOD.pend,m=(()=>{try{return JSON.parse(o.d[MKEY]||'{}')}catch(e){return {}}})();
+  body=`<div class="panel center"><h2>이 기록으로 되돌릴까요?</h2><div class="gl" style="text-align:left"><p><b>백업 날짜</b> ${fmt(o.t)}</p><p><b>별조각</b> ${(m.shards||0).toLocaleString()}개 · <b>영웅</b> ${(m.unlocked||[]).length}명 · <b>스킨</b> ${(m.owned||[]).length}개</p></div><p class="soft">지금 이 휴대폰의 기록은 이 백업으로 바뀌어요.</p><div class="potbtn"><button class="btn big" data-a="bkgo">되살리기</button><button class="btn alt" data-a="bkno">취소</button></div></div>`}
+ else{const last=META.bkt?fmt(META.bkt):'아직 없음';
+  body=`<div class="panel"><p class="soft" style="margin-top:0">게임 기록은 이 휴대폰 안에만 저장돼요. 앱을 지우거나 폰을 바꿔도 이어서 하려면 백업해 두세요.</p>
+  <div class="tog"><span>갤러리에 백업 사진 저장<br><small class="soft">마지막 백업: ${last}</small></span><button class="btn" data-a="bksave" ${MOD.busy?'disabled':''}>${MOD.busy||'저장'}</button></div>
+  ${nat()?`<div class="tog"><span>자동 백업<br><small class="soft">원정이 끝날 때마다 「파갑_자동백업」 사진을 새로 고쳐요</small></span><button class="btn ${OPT.abk===false?'alt':''}" data-a="bkauto">${OPT.abk===false?'꺼짐':'켜짐'}</button></div>`:''}
+  <div class="tog"><span>백업 사진으로 되살리기</span><button class="btn alt" data-a="bkimg">사진 고르기</button></div>
+  <div class="tog"><span>백업 코드 복사 (글자로 보관)</span><button class="btn alt" data-a="bkcopy">복사</button></div>
+  <div class="tog"><span>백업 코드로 되살리기</span><button class="btn alt" data-a="bkpaste">입력</button></div>
+  ${MOD.code||MOD.paste?`<textarea id="bkta" class="bkta" ${MOD.code?'readonly':''} placeholder="PAGAP1- 로 시작하는 코드를 붙여 넣으세요">${MOD.code||''}</textarea>${MOD.paste?'<button class="btn big" data-a="bkcode" style="width:100%">이 코드로 되살리기</button>':''}`:''}
+  </div>`}
+ return `<div class="modal"><div class="in"><div class="mh"><h2 style="font-size:24px">기록 백업 · 복원</h2><button class="btn alt" data-a="mclose">닫기</button></div>${body}</div></div>`};
+const _er=endRun;endRun=function(...a){const r=_er.apply(this,a);if(nat()&&OPT.abk!==false&&!(S&&S.tut!=null))setTimeout(async()=>{try{if(await saveImg(true)==='ok')toast('기록을 갤러리에 자동 백업했어요',1600)}catch(e){}},1800);return r};
+}
 
 function stampFx(){if(RM)return;try{const b=document.querySelector('.btn.end');if(!b)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const s=spawn('stampx',x,y,`<svg viewBox="0 0 100 100" width="120" height="120"><path d="M12 14L88 10L92 88L10 90Z" fill="none" stroke="#c8202a" stroke-width="7" opacity=".9"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="900" fill="#c8202a" font-family="serif">終</text></svg>`);anim(s,[{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.9)',opacity:0},{transform:'translate(-50%,-50%) rotate(-8deg) scale(.95)',opacity:.95,offset:.28},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1)',opacity:.85,offset:.7},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.05)',opacity:0}],620,0,'cubic-bezier(.2,1.4,.4,1)');buzz(45)}catch(_){}}
 function applyTheme(){const st=document.getElementById('thInk');if(st)st.disabled=OPT.theme==='classic';if(document.body){document.body.classList.toggle('ink',OPT.theme!=='classic');document.body.classList.toggle('lite',OPT.gfx==='low')}}
