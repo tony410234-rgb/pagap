@@ -587,6 +587,12 @@ body.ink .card.r-r .cn::after{content:"";position:absolute;top:0;bottom:0;left:0
 body.lite .card.r-r .cn::after{display:none}
 .price s{opacity:.55;font-size:.85em}.price em.sale,em.fb{display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;background:#c8302a;color:#fff;vertical-align:1px;margin-left:2px}em.fb{background:#2a8a5a}
 .panel .row-btns{flex-wrap:wrap}.panel .row-btns .btn{flex:1 1 45%}
+.adov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(0,0,0,.82)}
+.adbox{width:min(84vw,320px);padding:22px 18px;border-radius:16px;background:#1a1416;border:2px solid #c8962a;text-align:center;color:#f4e6c8}
+.adbox b{font-size:18px}.adbox p{font-size:12px;opacity:.75;margin:8px 0 12px}.adbox i{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#c8302a;color:#fff;font:900 22px sans-serif;font-style:normal}
+.btn.adbtn{background:linear-gradient(#2a7ad8,#1a5ab0)!important;color:#fff!important;border-color:#0a2a5a!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.aic{width:20px;height:20px;flex:none}.adused{margin:4px 0}
+.reviv{display:grid;gap:10px}
 </style><style id="thInk">/* ===== 미리보기: 수묵화 & 네온 다크 무협 ===== */
 :root{--ink:#14110f;--hanji:#efe3c6;--ver:#d8301c;--jade:#2ac8a0;--goldl:#d8b060}
 body{background:#0c0a09!important}
@@ -1647,6 +1653,7 @@ function modalH(){if(!MOD)return'';const m=MOD.m;let title='',body='';
   body=`<div class="panel center potm"><div class="potbig">${potIco(k,84)}</div><h2>${P.n}</h2><p class="potd">${P.d}</p>${t?`<p class="soft">대상: <b>${t.n}</b> (전투 화면에서 적을 눌러 바꿀 수 있어요)</p>`:''}${!B?'<p class="soft">전투 중에만 마실 수 있어요</p>':full?'<p class="soft">체력이 이미 가득해요</p>':!can?'<p class="soft">내 턴에만 쓸 수 있어요</p>':''}<div class="potbtn">${B?`<button class="btn big" data-a="potgo" data-i="${i}" ${can&&!full?'':'disabled'}>사용하기</button>`:''}<button class="btn alt" data-a="potdrop" data-i="${i}">${MOD.sure?'정말 버리기':'버리기'}</button></div></div>`}
  else if(m==='potswap'){const k=MOD.q[0],P=PO[k];title='단약 칸이 가득 찼어요';
   body=`<div class="panel center potm"><div class="potbig">${potIco(k,72)}</div><h2>새 단약: ${P.n}</h2><p class="potd">${P.d}</p>${MOD.src==='shop'?`<p class="soft">가격 ${S.shop.pots[MOD.si].p} 금화</p>`:''}<p style="margin:14px 0 8px"><b>바꿀 단약을 고르세요</b></p><div class="swl">${S.pots.map((o,i)=>`<button class="swr" data-a="potswap" data-i="${i}">${potIco(o,40)}<span><b>${PO[o].n}</b><small>${PO[o].d}</small></span><em>교체</em></button>`).join('')}</div><button class="btn alt" style="margin-top:12px" data-a="potskip">${MOD.src==='shop'?'사지 않기':MOD.src==='rw'?'그만두기':'새 단약 버리기'}</button></div>`}
+ else if(m==='revive'){title='쓰러졌다…';body=`<div class="panel center reviv"><div class="spr" style="width:110px;margin:0 auto;filter:grayscale(.7)">${heroSvg(S.hero)}</div><p>아직 끝이 아니에요. 한 번 더 일어설까요?</p><button class="btn adbtn big" data-a="arevive">${AIC}광고 보고 부활 (체력 50%)</button><button class="btn alt" data-a="agiveup">포기하기</button><p class="soft">원정마다 1번만 부활할 수 있어요</p></div>`}
  else if(m==='relpick'){title='유물 선택권 — 하나를 고르세요';body=`<div class="panel">${MOD.ks.map((k,i)=>`<div class="srow">${relH(k,0).replace('data-a="relinfo"','data-a="none"')}<div style="flex:1"><b>${RL[k].n}</b><p class="soft">${RL[k].d}</p></div><button class="btn" data-a="relpk" data-i="${i}">선택</button></div>`).join('')}</div>`}
  else if(m==='relic'){const r=RL[MOD.k];title='유물';body=`<div class="panel center"><div style="display:grid;place-items:center;margin:6px 0 10px"><span class="rel big t-${RT[MOD.k]}" style="--rc:${r.c};width:96px;height:96px">${relIco(MOD.k)}</span></div><span class="rtag t-${RT[MOD.k]}">${RTN[RT[MOD.k]]}</span><h2>${r.n}</h2><p class="potd">${r.d}</p></div>`}
  else if(m==='rlunl'){const k=MOD.k,r=RL[k],t=RT[k];title='유물 해금';body=`<div class="panel center"><div style="display:grid;place-items:center;margin:6px 0 10px"><span class="rel big t-${t}" style="--rc:${r.c};width:96px;height:96px">${relIco(k)}</span></div><span class="rtag t-${t}">${RTN[t]}</span><h2>${r.n}</h2><p class="potd">${r.d}</p><div class="potbtn"><button class="btn big" data-a="rlunl" data-i="${Object.keys(RL).indexOf(k)}" ${META.shards<RUC[t]?'disabled':''}>${ICO.shard}${RUC[t]} 해금</button><button class="btn alt" data-a="mclose">취소</button></div></div>`}
@@ -4034,6 +4041,37 @@ Object.assign(A,{
  relpk(i){if(!MOD||MOD.m!=='relpick')return;const k=MOD.ks[i];MOD=null;S.relpick=null;gainRelic(k);toast(`「${RL[k].n}」 획득!`);save();render()}});
 {const _mc=A.mclose;A.mclose=function(){if(MOD&&MOD.m==='relpick')return A.relpk(Math.floor(Math.random()*MOD.ks.length));return _mc.apply(this,arguments)}}
 {const _r=render;render=function(){try{if(S&&S.relpick&&!MOD&&S.scr==='map'){MOD={m:'relpick',ks:S.relpick}}}catch(_){}return _r.apply(this,arguments)}}
+
+/* ===== v51 광고 자리 (테스트 버전) ===== */
+const AD={cap:{shard:3,revive:99,gold:99,shop:99},
+ left(k){const d=today();META.adc=META.adc&&META.adc.d===d?META.adc:{d};return (AD.cap[k]||99)-(META.adc[k]||0)},
+ use(k){AD.left(k);META.adc[k]=(META.adc[k]||0)+1;saveMeta()},
+ show(k,cb){if(AD.left(k)<=0){sfx('err');return toast('오늘은 더 볼 수 없어요')}if(META.noads){AD.use(k);return cb()}
+  const o=document.createElement('div');o.className='adov';let n=3;o.innerHTML=`<div class="adbox"><b>광고 시청 중</b><p>정식 버전에서는 이 자리에 실제 광고가 나와요 (테스트)</p><i>${n}</i></div>`;document.body.appendChild(o);
+  const tk=()=>{n--;const i=o.querySelector('i');if(i)i.textContent=n;if(n<=0){o.remove();AD.use(k);try{cb()}catch(e){}}else setTimeout(tk,1000)};setTimeout(tk,1000)},
+ inter(){/* 전면 광고 자리: 원정 결과를 닫을 때, 첫 3판 이후, 3분 간격 — AdMob 연결 시 여기서 호출 */const now=Date.now();if(META.noads||(META.cnt&&META.cnt.runs||0)<3||now-(AD.lastI||0)<180000)return;AD.lastI=now}};
+globalThis.AD=AD;
+{const _lose=lose;lose=function(){const wb=busy;if(B&&S&&S.tut==null&&!S.revived&&!S.done&&!MOD){MOD={m:'revive',wb};busy=false;sfx('hurt');return render()}return _lose.apply(this,arguments)};
+ Object.assign(A,{
+  arevive(){if(!MOD||MOD.m!=='revive')return;const wb=MOD.wb;AD.show('revive',()=>{if(!B)return;S.revived=1;MOD=null;B.p.hp=Math.ceil(B.p.max*.5);B.p.block=0;fxk&&fxk('pl','buff');sfx('heal');tban('부활!','#2aa86a',1);if(wb){busy=false;playerTurn()}render()})},
+  agiveup(){if(!MOD||MOD.m!=='revive')return;MOD=null;_lose()},
+  adgold(){const w=S&&S.rw;if(!w||!w.gold||w.ad)return;AD.show('gold',()=>{S.gold+=w.gold;w.ad=1;sfx('coin');toast(`금화 +${w.gold} 추가!`);save();render()})},
+  adshop(){const s=S&&S.shop;if(!s||s.ad)return;AD.show('shop',()=>{const rk=rollRelic('shop');s.items=rollCards(5,'shop').map(c=>({c,p:price(c),sold:0}));s.pots=shuf([...PK]).slice(0,2).map(k=>({k,p:Math.round(R(40,60)),sold:0}));s.rel=rk?{k:rk,p:Math.round(({c:R(120,145),r:R(165,195),l:R(240,280)})[RT[rk]||'c']*(1-GU('deal')*.08)),sold:0}:null;s._v50=0;s.hag=0;s.ad=1;sfx('coin');toast('물건이 새로 들어왔어요!');save();render()})},
+  adshard(){AD.show('shard',()=>{META.shards+=20;saveMeta();sfx('relic');toast('별조각 +20');render()})}});
+ const _mc=A.mclose;A.mclose=function(){if(MOD&&MOD.m==='revive')return A.agiveup();return _mc.apply(this,arguments)}}
+{const _vr=V.reward;V.reward=function(){let h=_vr.apply(this,arguments);const w=S.rw;if(w&&w.gold&&!S.wave){const b=w.ad?'<p class="soft adused">광고 보상 받음 · 금화 2배</p>':`<button class="btn adbtn" data-a="adgold">${AIC}광고 보고 금화 2배 (+${w.gold})</button>`;h=h.replace(`금화 +${w.gold}</p>`,`금화 +${w.gold}</p>${b}`)}return h}}
+{const _vs=V.shop;V.shop=function(){let h=_vs.apply(this,arguments);const s=S.shop;if(s)h=h.replace('<button class="btn" data-a="next">다음 층으로</button>',`${s.ad?'':`<button class="btn adbtn" data-a="adshop">${AIC}광고 보고 물건 새로고침</button>`}<button class="btn" data-a="next">다음 층으로</button>`);return h}}
+{const _st=V.store;V.store=function(){let h=_st.apply(this,arguments);const l=AD.left('shard');return h.replace('<button class="btn alt" disabled>준비 중</button>',l>0?`<button class="btn adbtn" data-a="adshard">${AIC}보기 (${l}/3)</button>`:'<button class="btn alt" disabled>내일 다시</button>')}}
+const AIC='<svg viewBox="0 0 24 24" class="aic"><rect x="2" y="5" width="20" height="14" rx="3" fill="#fff6e0"/><path d="M10 9l5 3-5 3z" fill="#c8302a"/></svg>';
+/* ===== v51 스킨 능력치 정리 (구매 가능한 스킨은 힘 보너스 없음) ===== */
+{const SB={knight:{dark:{hp:6,blk:3},sun:{hp:8,blk:6}},rogue:{crimson:{gold:40,hp:3},cat:{draw1:1,hp:6}},berserker:{bone:{hp:8},storm:{hp:8,gold:30}},ranger:{elf:{hp:6},night:{hp:5,draw1:1}},summoner:{frost:{mana:1},ember:{mana:1,hp:6}}};
+ for(const k in SB)for(const id in SB[k]){const s=H[k].skins.find(x=>x[0]===id);if(s)s[3]=SB[k][id]}}
+/* ===== v51 레벨 10 이후 「경지」 · 무한의 탑 구간 첫 도달 보상 ===== */
+{const XPT=()=>{let t=0;for(let l=1;l<10;l++)t+=xpNeed(l);return t};
+ const _er=endRun;endRun=function(won){const d0=S&&S.done,wc0=S&&S.wave?S.wave.c:0;const r=_er.apply(this,arguments);try{if(!d0&&S&&S.res){const h=S.hero,x=(META.hxp||{})[h]||0,m=Math.floor(Math.max(0,x-XPT())/1200);META.hmast=META.hmast||{};const pm=META.hmast[h]||0;
+  if(m>pm){const g=m-pm;META.hmast[h]=m;META.shards+=40*g;META.frag=(META.frag||0)+g;S.res.lines.push([`경지 상승! ${H[h].n.split(' ').pop()} ${m}경`,40*g]);S.res.tot+=40*g;S.res.fr=(S.res.fr||0)+g}
+  if(S.wave){META.wms=META.wms||0;const c=S.wave.c;if(c>META.wms+1){let add=0,fa=0;for(let q=META.wms+2;q<=c;q++){add+=40*q;fa+=2}META.wms=c-1;META.shards+=add;META.frag=(META.frag||0)+fa;S.res.lines.push([`무한의 탑 ${c}구간 첫 도달 보상`,add]);S.res.tot+=add;S.res.fr=(S.res.fr||0)+fa}}
+  saveMeta()}}catch(_){}return r}}
 
 function stampFx(){if(RM)return;try{const b=document.querySelector('.btn.end');if(!b)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const s=spawn('stampx',x,y,`<svg viewBox="0 0 100 100" width="120" height="120"><path d="M12 14L88 10L92 88L10 90Z" fill="none" stroke="#c8202a" stroke-width="7" opacity=".9"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="900" fill="#c8202a" font-family="serif">終</text></svg>`);anim(s,[{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.9)',opacity:0},{transform:'translate(-50%,-50%) rotate(-8deg) scale(.95)',opacity:.95,offset:.28},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1)',opacity:.85,offset:.7},{transform:'translate(-50%,-50%) rotate(-8deg) scale(1.05)',opacity:0}],620,0,'cubic-bezier(.2,1.4,.4,1)');buzz(45)}catch(_){}}
 function applyTheme(){const st=document.getElementById('thInk');if(st)st.disabled=OPT.theme==='classic';if(document.body){document.body.classList.toggle('ink',OPT.theme!=='classic');document.body.classList.toggle('lite',OPT.gfx==='low')}}
