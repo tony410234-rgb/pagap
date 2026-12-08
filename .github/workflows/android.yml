@@ -29,6 +29,8 @@ jobs:
         run: |
           mkdir -p cap/www
           cp -r index.html manifest.json icon-*.png img cap/www/
+          grep -oP "const VERSION = '\K[^']+" sw.js > cap/www/ver.txt || echo "base" > cap/www/ver.txt
+          echo "앱에 들어간 게임 버전: $(cat cap/www/ver.txt)"
           ls -la cap/www
 
       - name: Capacitor 안드로이드 프로젝트 만들기
@@ -65,10 +67,21 @@ jobs:
           import android.os.Build;
           import android.os.Bundle;
           import android.provider.MediaStore;
+          import android.content.SharedPreferences;
           import android.util.Base64;
           import android.view.View;
           import android.webkit.JavascriptInterface;
+          import java.io.BufferedReader;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.io.InputStreamReader;
           import java.io.OutputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.util.zip.ZipEntry;
+          import java.util.zip.ZipInputStream;
+          import org.json.JSONObject;
           import androidx.core.graphics.Insets;
           import androidx.core.view.ViewCompat;
           import androidx.core.view.WindowCompat;
@@ -90,10 +103,134 @@ jobs:
                   });
                   hideBars();
                   getBridge().getWebView().addJavascriptInterface(new Saver(), "PagapNative");
+                  applyStoredLive();
+                  new Thread(this::checkLive).start();
+              }
+
+              // ===== 앱 자동 업데이트: 새 게임 파일(web.zip)을 받아 두었다가 적용 =====
+              static final String LIVE_JSON = "https://github.com/${{ github.repository }}/releases/download/live/web.json";
+
+              private SharedPreferences lp() { return getSharedPreferences("pagap_live", MODE_PRIVATE); }
+
+              private String bundledVer() {
+                  try (InputStream in = getAssets().open("public/ver.txt")) {
+                      BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+                      String v = r.readLine();
+                      return v == null ? "" : v.trim();
+                  } catch (Exception e) { return ""; }
+              }
+
+              private String livePath() {
+                  String p = lp().getString("path", null);
+                  String v = lp().getString("ver", "");
+                  if (p == null || !new File(p, "index.html").exists()) return null;
+                  if (v.compareTo(bundledVer()) <= 0) return null;
+                  return p;
+              }
+
+              private String currentVer() {
+                  String b = bundledVer();
+                  return livePath() != null ? lp().getString("ver", b) : b;
+              }
+
+              private void applyStoredLive() {
+                  String p = livePath();
+                  if (p != null) {
+                      try { getBridge().setServerBasePath(p); } catch (Exception ignored) {}
+                  } else if (lp().contains("path")) {
+                      deleteTree(new File(getFilesDir(), "live"));
+                      lp().edit().clear().apply();
+                  }
+              }
+
+              private void checkLive() {
+                  try {
+                      JSONObject j = new JSONObject(httpText(LIVE_JSON));
+                      String v = j.getString("v");
+                      String url = j.getString("url");
+                      if (v.compareTo(currentVer()) <= 0) return;
+                      File zip = new File(getCacheDir(), "web.zip");
+                      download(url, zip);
+                      File root = new File(getFilesDir(), "live");
+                      File dir = new File(root, v.replaceAll("[^A-Za-z0-9._-]", "_"));
+                      deleteTree(dir);
+                      unzip(zip, dir);
+                      zip.delete();
+                      if (!new File(dir, "index.html").exists()) { deleteTree(dir); return; }
+                      File[] olds = root.listFiles();
+                      if (olds != null) for (File o : olds) if (!o.equals(dir)) deleteTree(o);
+                      lp().edit().putString("path", dir.getAbsolutePath()).putString("ver", v).apply();
+                      runOnUiThread(() -> getBridge().getWebView().evaluateJavascript(
+                          "window.__pagapUpd&&window.__pagapUpd('" + v.replace("'", "") + "')", null));
+                  } catch (Exception ignored) {}
+              }
+
+              private HttpURLConnection open(String u) throws Exception {
+                  HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                  c.setConnectTimeout(10000);
+                  c.setReadTimeout(30000);
+                  c.setInstanceFollowRedirects(true);
+                  c.setUseCaches(false);
+                  return c;
+              }
+
+              private String httpText(String u) throws Exception {
+                  HttpURLConnection c = open(u);
+                  try (InputStream in = c.getInputStream()) {
+                      BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+                      StringBuilder sb = new StringBuilder();
+                      String line;
+                      while ((line = r.readLine()) != null) sb.append(line);
+                      return sb.toString();
+                  } finally { c.disconnect(); }
+              }
+
+              private void download(String u, File out) throws Exception {
+                  HttpURLConnection c = open(u);
+                  try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(out)) {
+                      byte[] buf = new byte[65536];
+                      int n;
+                      while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+                  } finally { c.disconnect(); }
+              }
+
+              private void unzip(File zip, File dir) throws Exception {
+                  dir.mkdirs();
+                  String base = dir.getCanonicalPath() + File.separator;
+                  try (ZipInputStream z = new ZipInputStream(new java.io.FileInputStream(zip))) {
+                      ZipEntry e;
+                      byte[] buf = new byte[65536];
+                      while ((e = z.getNextEntry()) != null) {
+                          File f = new File(dir, e.getName());
+                          if (!f.getCanonicalPath().startsWith(base)) continue;
+                          if (e.isDirectory()) { f.mkdirs(); continue; }
+                          f.getParentFile().mkdirs();
+                          try (OutputStream o = new FileOutputStream(f)) {
+                              int n;
+                              while ((n = z.read(buf)) > 0) o.write(buf, 0, n);
+                          }
+                      }
+                  }
+              }
+
+              private void deleteTree(File f) {
+                  if (f == null || !f.exists()) return;
+                  File[] k = f.listFiles();
+                  if (k != null) for (File c : k) deleteTree(c);
+                  f.delete();
               }
 
               // 게임 기록 백업 사진을 갤러리(사진/파갑 앨범)에 저장
               public class Saver {
+                  // 타이틀 화면에서 새 버전을 바로 적용
+                  @JavascriptInterface
+                  public void applyUpdate() {
+                      runOnUiThread(() -> {
+                          String p = livePath();
+                          if (p != null) try { getBridge().setServerBasePath(p); } catch (Exception ignored) {}
+                      });
+                  }
+
                   @JavascriptInterface
                   public String save(String b64, String name) {
                       if (Build.VERSION.SDK_INT < 29) return "old";
