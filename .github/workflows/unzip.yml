@@ -1,0 +1,84 @@
+name: 압축파일 자동 풀기
+
+# 저장소 맨 위(첫 화면)에 .zip 파일을 하나 올리면
+# 자동으로 압축을 풀어서 제자리에 넣고, zip 파일은 지워요.
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: unzip
+  cancel-in-progress: false
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 압축 풀기
+        run: |
+          shopt -s nullglob
+          zips=( *.zip )
+          if [ ${#zips[@]} -eq 0 ]; then echo "풀 zip 파일이 없어요"; exit 0; fi
+          for z in "${zips[@]}"; do
+            echo "▶ $z 푸는 중"
+            python3 -I - "$z" <<'PY'
+          import sys, zipfile, os, posixpath
+          z = sys.argv[1]
+          with zipfile.ZipFile(z) as f:
+              names = []
+              for i in f.infolist():
+                  n = i.filename
+                  if not (i.flag_bits & 0x800):
+                      try: n = n.encode('cp437').decode('cp949')
+                      except Exception: pass
+                  n = n.replace('\\', '/')
+                  names.append((i, n))
+              # zip 안에 폴더 하나로 감싸져 있으면(예: 파갑-최신/index.html) 그 폴더를 벗겨요
+              files = [n for i, n in names if not n.endswith('/') and not n.startswith('__MACOSX/')]
+              tops = {n.split('/')[0] for n in files}
+              strip = ''
+              if len(tops) == 1 and all('/' in n for n in files):
+                  strip = list(tops)[0] + '/'
+              cnt = 0
+              for i, n in names:
+                  if n.endswith('/') or n.startswith('__MACOSX/') or posixpath.basename(n) == '.DS_Store':
+                      continue
+                  if strip and n.startswith(strip):
+                      n = n[len(strip):]
+                  n = posixpath.normpath(n)
+                  if n.startswith('..') or n.startswith('/') or n.startswith('.git'):
+                      print('  건너뜀:', n); continue
+                  os.makedirs(os.path.dirname(n) or '.', exist_ok=True)
+                  with f.open(i) as src, open(n, 'wb') as dst:
+                      dst.write(src.read())
+                  cnt += 1
+              print(f'  {cnt}개 파일 풀었어요')
+          PY
+            git rm -q --cached "$z" || true
+            rm -f "$z"
+          done
+
+      - name: 저장(커밋)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "바뀐 게 없어요"; exit 0; fi
+          git commit -m "zip 자동 풀기로 업데이트"
+          git push
+
+      - name: 웹 버전(Pages) 다시 만들기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages 새로고침 요청 실패 — 몇 분 뒤 자동 반영되거나 Settings > Pages 확인"
