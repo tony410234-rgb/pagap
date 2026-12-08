@@ -4373,6 +4373,12 @@ const _rr=render;render=function(){const r=_rr.apply(this,arguments);try{const n
 /* ===== v67 필살기: 컷인이 끝난 뒤 공격 연출 ===== */
 {const _cut=cutin;cutin=function(k){if(globalThis.__cuSkip)return;return _cut.apply(this,arguments)};
 const _pl=A.play;A.play=function(i){try{if(!busy&&!MOD&&B&&S&&S.tut==null){const c=B.hand[i];if(c&&c.id.startsWith('U_')&&B.energy>=cost(c)&&!RM){busy=true;render();_cut(c.id.slice(2));const w=OPT.fast?680:1080;setTimeout(()=>{if(!B)return;busy=false;globalThis.__cuSkip=1;try{_pl.call(A,i)}finally{globalThis.__cuSkip=0}},w);return}}}catch(_){}return _pl.apply(this,arguments)}}
+/* ===== v68 앱 자동 업데이트 (새 게임 파일을 받으면 타이틀에서 바로 적용) ===== */
+{window.__pagapUpd=function(v){try{
+  const can=window.PagapNative&&PagapNative.applyUpdate;
+  if(can&&M==='title'&&!S&&!B){toast('새 버전으로 바꾸는 중…',1200);setTimeout(()=>{try{PagapNative.applyUpdate()}catch(e){}},900)}
+  else toast('새 버전을 받았어요! 다음에 켤 때 적용돼요',2600);
+}catch(e){}}}
 /* ===== v54 기록 백업 · 복원 (이미지 / 코드) ===== */
 {
 const BKK=[KEY,SKEY,MKEY,OKEY],BW=1080,BX=28,BS=8,BC=128,BY0=600;
