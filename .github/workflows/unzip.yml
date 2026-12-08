@@ -5,6 +5,7 @@ name: 압축파일 자동 풀기
 #  2) 웹 버전 번호(sw.js)를 새로 매겨서 폰에 남은 예전 화면을 밀어내요
 #  3) 게임을 실제로 켜서 고장 검사를 해요 — 실패하면 반영하지 않아요
 #  4) 통과하면 저장하고, 웹 버전을 새로 만들고, 안드로이드 앱 빌드까지 시작해요
+#  5) 이미 설치된 앱이 새 게임 파일을 받아 가도록 'live' 릴리스에 올려요
 
 on:
   push:
@@ -104,6 +105,21 @@ jobs:
           if git diff --cached --quiet; then echo "바뀐 게 없어요"; exit 0; fi
           git commit -m "자동 업데이트 $GAME_VER"
           git push
+
+      - name: 앱 자동 업데이트용 묶음 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oP "const VERSION = '\K[^']+" sw.js)
+          zip -qr web.zip index.html manifest.json icon-*.png img
+          printf '{"v":"%s","url":"https://github.com/%s/releases/download/live/web.zip"}' "$V" "${{ github.repository }}" > web.json
+          cat web.json
+          gh release view live >/dev/null 2>&1 || gh release create live --prerelease --latest=false \
+            --title "앱 자동 업데이트용 (지우지 마세요)" \
+            --notes "설치된 앱이 여기서 새 게임 파일을 받아 가요. APK는 '파갑 1.0.xx' 릴리스에서 받으세요."
+          gh release upload live web.zip --clobber
+          gh release upload live web.json --clobber
+          rm -f web.zip web.json
 
       - name: 웹 버전(Pages) 다시 만들기
         continue-on-error: true
