@@ -850,6 +850,13 @@ body .srow.jrow .lv{white-space:nowrap}
 body .srow.jrow>div:nth-child(2){min-width:0;word-break:keep-all}
 .ultinfo.wide{width:100%;box-sizing:border-box;margin:8px 0 2px}
 .verline{margin:18px 0 4px;text-align:center;font-size:12.5px;color:#b8a68a;opacity:.85}.verline b{color:#ffd27a}
+.iappanel .srow .btn{min-width:86px}
+.iappanel .fb{font-style:normal;font-size:11px;padding:0 6px;border-radius:7px;background:#c8323c;color:#fff;margin-left:4px;font-weight:800}
+.iappanel .owned{color:#8cf0a4;font-weight:800}
+.iaprestore{display:block;margin:8px auto 2px;background:none;border:none;color:#c8b48a;font-size:12.5px;text-decoration:underline}
+.adload{position:fixed;inset:0;z-index:90;background:rgba(10,6,8,.78);display:grid;place-items:center;color:#fff3d6;font-weight:800}
+.adload i{display:block;width:38px;height:38px;margin:0 auto 10px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#ffd27a;animation:adspin .9s linear infinite}
+@keyframes adspin{to{transform:rotate(360deg)}}
 </style>
 </head><body>
 <div id="app"></div><div id="fx"></div><div id="toast"></div>
@@ -4255,7 +4262,7 @@ const AD={cap:{shard:3,revive:99,gold:99,shop:99},
   const tk=()=>{n--;const i=o.querySelector('i');if(i)i.textContent=n;if(n<=0){o.remove();AD.use(k);try{cb()}catch(e){}}else setTimeout(tk,1000)};setTimeout(tk,1000)},
  inter(){/* 전면 광고 자리: 원정 결과를 닫을 때, 첫 3판 이후, 3분 간격 — AdMob 연결 시 여기서 호출 */const now=Date.now();if(META.noads||(META.cnt&&META.cnt.runs||0)<3||now-(AD.lastI||0)<180000)return;AD.lastI=now}};
 globalThis.AD=AD;
-{const _lose=lose;lose=function(){const wb=busy;if(!REL&&B&&S&&S.tut==null&&!S.revived&&!S.done&&!MOD){MOD={m:'revive',wb};busy=false;sfx('hurt');return render()}return _lose.apply(this,arguments)};
+{const _lose=lose;lose=function(){const wb=busy;if((!REL||(globalThis.NATAD&&NATAD()))&&B&&S&&S.tut==null&&!S.revived&&!S.done&&!MOD){MOD={m:'revive',wb};busy=false;sfx('hurt');return render()}return _lose.apply(this,arguments)};
  Object.assign(A,{
   arevive(){if(!MOD||MOD.m!=='revive')return;const wb=MOD.wb;AD.show('revive',()=>{if(!B)return;S.revived=1;MOD=null;B.p.hp=Math.ceil(B.p.max*.5);B.p.block=0;fxk&&fxk('pl','buff');sfx('heal');tban('부활!','#2aa86a',1);if(wb){busy=false;playerTurn()}render()})},
   agiveup(){if(!MOD||MOD.m!=='revive')return;MOD=null;_lose()},
@@ -4295,9 +4302,9 @@ const RAR=(p,my)=>my===2?['trans','초월']:my?['myth','신화']:p>=1800?['epic'
 
 /* ===== v55 출시 버전: 미연결 결제·광고 숨김 ===== */
 {const _r=render;render=function(){const r=_r.apply(this,arguments);if(REL){try{const app=document.getElementById('app');
- app.querySelectorAll('.adbtn,.adused').forEach(b=>{const row=b.closest('.srow');(row||b).remove()});
- app.querySelectorAll('.srow').forEach(row=>{const t=row.textContent;if(/₩|준비 중|정식 출시 후/.test(t))row.remove()});
- app.querySelectorAll('.panel').forEach(pn=>{const t=pn.textContent;if(/정식 출시 버전에서 열려요/.test(t)||(pn.querySelector('.ribbon')&&!pn.querySelector('.srow')&&/특별 상품|충전/.test(t)))pn.remove()});
+ if(!(globalThis.NATAD&&NATAD()))app.querySelectorAll('.adbtn,.adused').forEach(b=>{const row=b.closest('.srow');(row||b).remove()});
+ app.querySelectorAll('.srow').forEach(row=>{if(row.classList.contains('iaprow'))return;const t=row.textContent;if(/₩|준비 중|정식 출시 후/.test(t))row.remove()});
+ app.querySelectorAll('.panel').forEach(pn=>{if(pn.classList.contains('iappanel'))return;const t=pn.textContent;if(/정식 출시 버전에서 열려요/.test(t)||(pn.querySelector('.ribbon')&&!pn.querySelector('.srow')&&/특별 상품|충전/.test(t)))pn.remove()});
 }catch(e){}}return r}}
 /* ===== v58 밸런스 · 서역 침략군 장수 ===== */
 {
@@ -4576,11 +4583,59 @@ try{H.mage.p=H.mage.p.replace('몸은 약하지만 주문 한 방이 큽니다.'
 /* ===== v76 영웅 화면: 필살기 설명 칸을 넓게 ===== */
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('.hp2 .hc2 .ultinfo').forEach(u=>{const hc=u.closest('.hc2');if(hc){u.classList.add('wide');hc.after(u)}})}catch(_){}return x}}
 /* ===== v77 버전 표시 (설정 맨 아래) ===== */
-const GAME_VER='v77',GAME_DATE='2026.12.09';
+const GAME_VER='v78',GAME_DATE='2026.12.09';
 {const _mh=modalH;modalH=function(){const h=_mh();if(!MOD||MOD.m!=='opts'||!h)return h;const i=h.lastIndexOf('</div></div>');
   const line=`<p class="verline">게임 버전 <b>${GAME_VER}</b> · ${GAME_DATE}<span id="appver"></span></p>`;
   setTimeout(()=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(P&&P.getInfo)P.getInfo().then(x=>{const e=document.getElementById('appver');if(e&&x)e.textContent=` · 앱 ${x.version}`}).catch(()=>{})}catch(_){}},50);
   return i<0?h+line:h.slice(0,i)+line+h.slice(i)}}
+/* ===== v78 광고(AdMob 보상형) · 인앱 결제(Google Play) 연결 ===== */
+globalThis.NATAD=()=>!!(window.PagapNative&&typeof PagapNative.adShow==='function');
+globalThis.NATPAY=()=>!!(window.PagapNative&&typeof PagapNative.iapBuy==='function');
+{const IAP=[
+ {id:'remove_ads',n:'광고 제거',d:'광고 없이 보상을 바로 받아요 · 영구',fp:'₩3,900',once:1,ic:'noad',c:'#2a7ad8'},
+ {id:'starter_pack',n:'초보자 패키지',d:'별조각 300 · 신화 조각 3 · 단약 꾸러미 2 · 유물 선택권 1',fp:'₩2,500',once:1,ic:'gift',c:'#c8323c'},
+ {id:'shards_s',n:'별조각 한 줌',d:'별조각 120개',sh:120,fp:'₩1,100',ic:'shard',c:'#6a4ab8'},
+ {id:'shards_m',n:'별조각 주머니',d:'별조각 400개',sh:400,fp:'₩3,300',ic:'shard',c:'#6a4ab8'},
+ {id:'shards_l',n:'별조각 상자',d:'별조각 760개',sh:760,fp:'₩5,900',ic:'shard',c:'#6a4ab8'},
+ {id:'myth_pack',n:'신화 조각 꾸러미',d:'신화 조각 10개',fr:10,fp:'₩4,900',ic:'frag',c:'#c9661a'}];
+ const IC={noad:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 9.5v5l4-2.5z" fill="#fff"/><path d="M4 20L20 4" stroke="#ff6a6a" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ffe2a0"/><path d="M12 7v14" stroke="#c8323c" stroke-width="2.4"/><path d="M12 7C9 2 5 4 7 7M12 7c3-5 7-3 5 0" stroke="#fff" stroke-width="2" fill="none"/></svg>'};
+ let PR={};
+ const own=id=>!!(META.iapOwn&&META.iapOwn[id]);
+ function grant(id,tok){const it=IAP.find(x=>x.id===id);if(!it)return;META.iapTok=META.iapTok||[];META.iapOwn=META.iapOwn||{};
+  if(it.once){const had=META.iapOwn[id];META.iapOwn[id]=1;if(id==='remove_ads')META.noads=1;if(had){saveMeta();return}}
+  else{if(tok&&META.iapTok.includes(tok))return}
+  if(tok){META.iapTok.push(tok);if(META.iapTok.length>200)META.iapTok=META.iapTok.slice(-200)}
+  let msg=it.n+' 지급!';
+  if(it.sh){META.iapFirst=META.iapFirst||{};const x2=!META.iapFirst[id];META.iapFirst[id]=1;const a=it.sh*(x2?2:1);META.shards+=a;msg=`별조각 +${a}${x2?' (첫 구매 2배!)':''}`}
+  if(it.fr){META.frag=(META.frag||0)+it.fr;msg=`신화 조각 +${it.fr}`}
+  if(id==='starter_pack'){META.shards+=300;META.frag=(META.frag||0)+3;META.items=META.items||{};META.items.potkit=(META.items.potkit||0)+2;META.items.relbox=(META.items.relbox||0)+1;msg='초보자 패키지 지급!'}
+  if(id==='remove_ads')msg='광고 제거 완료! 이제 보상을 바로 받아요';
+  saveMeta();try{sfx('relic')}catch(_){}toast(msg,2600);render()}
+ window.__iapPrices=j=>{try{PR=JSON.parse(j)||{}}catch(_){PR={}}if(!S&&M==='store')render()};
+ window.__iapRes=(id,st,tok)=>{const o=document.querySelector('.adload');if(o)o.remove();
+  if(st==='ok')grant(id,tok);else if(st==='pending')toast('결제가 처리 중이에요. 완료되면 자동으로 지급돼요',3000);else if(st==='fail')toast('결제를 완료하지 못했어요. 잠시 후 다시 시도해 주세요',2600)};
+ Object.assign(A,{
+  iapbuy(i){const it=IAP[i];if(!it)return;const id=it.id;if(it.once&&own(id))return toast('이미 구매했어요');
+   if(!NATPAY())return toast('구매는 플레이스토어 앱에서만 할 수 있어요',2400);try{PagapNative.iapBuy(id)}catch(_){toast('결제를 시작하지 못했어요')}},
+  iaprestore(){if(!NATPAY())return toast('앱에서만 쓸 수 있어요');try{PagapNative.iapRestore();toast('구매 내역을 확인하고 있어요')}catch(_){}}});
+ function storePanel(){const nat=NATPAY();
+  return `<div class="panel iappanel"><div class="sec"><span class="ribbon">별조각 충전</span><small class="soft">${nat?'Google Play 결제':'플레이스토어 앱에서 구매할 수 있어요'}</small></div>${IAP.map((it,ix)=>{const o=it.once&&own(it.id),fb=it.sh&&!(META.iapFirst||{})[it.id];
+   return `<div class="srow iaprow"><span class="itico" style="--c:${it.c}">${IC[it.ic]||`<svg viewBox="0 0 24 24">${(ICO[it.ic]||ICO.shard).replace(/<\/?svg[^>]*>/g,'')}</svg>`}</span><div style="flex:1"><b>${it.n}</b>${fb?'<em class="fb">첫 구매 2배</em>':''}<p class="soft">${it.d}</p></div>${o?'<span class="owned">구매 완료</span>':`<button class="btn ${nat?'':'alt'}" data-a="iapbuy" data-i="${ix}" ${nat?'':'disabled'}>${PR[it.id]||it.fp}</button>`}</div>`}).join('')}${nat?'<button class="iaprestore" data-a="iaprestore">구매 복원</button>':''}</div>`}
+ const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!S&&M==='store'){const app=document.getElementById('app');
+   app.querySelectorAll('.panel').forEach(pn=>{if(pn.classList.contains('iappanel'))return;if(/별조각 충전/.test(pn.textContent))pn.remove()});
+   app.querySelectorAll('.srow').forEach(r=>{if(!r.classList.contains('iaprow')&&/신화 조각 꾸러미/.test(r.textContent))r.remove()});
+   if(!app.querySelector('.iappanel')){const host=app.querySelector('.wrap')||app;const pans=host.querySelectorAll(':scope>.panel');const d=document.createElement('div');d.innerHTML=storePanel();const el=d.firstChild;if(pans[1])pans[1].after(el);else host.appendChild(el)}}}catch(_){}return x};
+ /* 보상형 광고: 앱에서는 진짜(테스트) 광고, 웹에서는 기존 3초 대기 화면 */
+ const _show=AD.show;AD.show=function(k,cb){if(!NATAD())return _show.apply(this,arguments);
+  if(AD.left(k)<=0){sfx('err');return toast('오늘은 더 볼 수 없어요')}if(META.noads){AD.use(k);return cb()}
+  const o=document.createElement('div');o.className='adload';o.innerHTML='<div><i></i>광고를 불러오는 중…</div>';document.body.appendChild(o);
+  let done=false;const fin=(ok)=>{if(done)return;done=true;clearTimeout(tm);o.remove();if(ok){AD.use(k);try{cb()}catch(e){}}else toast(ok===0?'광고를 끝까지 봐야 보상을 받아요':'광고를 불러오지 못했어요. 잠시 후 다시 시도해 주세요',2600)};
+  const tm=setTimeout(()=>{try{PagapNative.adCancel&&PagapNative.adCancel()}catch(_){}fin(null)},20000);
+  window.__adShown=()=>{clearTimeout(tm);o.remove()};
+  window.__adRes=(kk,ok)=>fin(+ok===1?true:(+ok===2?0:null));
+  try{PagapNative.adShow(String(k).replace(/[^a-z]/gi,''))}catch(_){fin(false)}};
+}
 /* ===== v74 수묵 테마 고정 · 톱니바퀴 설정 아이콘 · 썸네일 새 배경 ===== */
 {try{if(OPT.theme!=='ink'){OPT.theme='ink';ls.set(OKEY,OPT)}applyTheme()}catch(_){}
  ICO.gear='<svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.2 0 1.8l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8c-.1-.6-.1-1.2 0-1.8l-2-1.8L5.5 3.6l2.5.9c.5-.4 1.1-.7 1.7-.9z" fill="currentColor" transform="translate(0 2) scale(1 .9)"/><circle cx="12" cy="11.9" r="3.2" fill="#2a121c"/></svg>';
