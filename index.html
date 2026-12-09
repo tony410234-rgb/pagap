@@ -2068,7 +2068,7 @@ Object.assign(STL,{mark:'표식',hunt:'사냥 본능',regen:'재생'});
 /* ================= 로비 상점 · 보급품 · 개발자 모드 ================= */
 const DEV_BUILD=!REL; // 스토어 출시 빌드에서는 false로 바꿔요
 const ITEMS={
-potkit:{n:'단약 꾸러미',d:'다음 원정을 회복 단약 + 무작위 단약과 함께 시작',p:60,ic:'potion',c:'#3f9a5a'},
+potkit:{n:'단약 꾸러미',d:'다음 원정을 회복 단약 2개와 함께 시작',p:60,ic:'potion',c:'#3f9a5a'},
 purse:{n:'금화 주머니',d:'다음 원정 시작 금화 +100',p:70,ic:'coin',c:'#c99a1a'},
 hammer:{n:'대장장이 망치',d:'다음 원정 시작 시 무작위 카드 2장 강화',p:90,ic:'fist',c:'#5b7a8c'},
 relbox:{n:'유물 선택권',d:'다음 원정 시작 시 유물 3개 중 1개를 골라요',p:150,ic:'gem',c:'#7a3fa0'}
@@ -2078,7 +2078,7 @@ MI.dch=`<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="32" rx="4
 MI.store=`<svg viewBox="0 0 48 48"><path d="M6 18h36l-3-10H9z" fill="#c62d1e"/><path d="M6 18q4 6 9 0 4 6 9 0 4 6 9 0 4 6 9 0" fill="#f5ecd9"/><rect x="9" y="22" width="30" height="20" fill="#8a5a2c"/><rect x="14" y="27" width="10" height="15" fill="#3a2418"/><rect x="28" y="27" width="7" height="7" fill="#ffd27a"/><circle cx="36" cy="10" r="4" fill="#f0c04a"/></svg>`;
 const hashS=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 function deals(){const seed=hashS(today()),sk=[];HK.forEach(k=>{if(!META.unlocked.includes(k))return;H[k].skins.forEach(([id,n,p])=>{if(p&&!META.owned.includes(k+':'+id))sk.push({t:'skin',k,id,n:H[k].n.split(' ').pop()+' · '+n,p:Math.round(p*.7/10)*10,o:p})})});
- const out=[];for(let i=0;i<sk.length&&out.length<2;i++)out.push(sk[(seed+i*7)%sk.length]);const ik=Object.keys(ITEMS)[seed%4];out.push({t:'item',k:ik,n:ITEMS[ik].n+' ×2',p:Math.round(ITEMS[ik].p*2*.7/10)*10,o:ITEMS[ik].p*2});
+ const out=[];for(let i=0;i<sk.length&&out.length<2;i++)out.push(sk[(seed+i*7)%sk.length]);const ik=['potkit','purse','hammer'][seed%3];out.push({t:'item',k:ik,n:ITEMS[ik].n+' ×2',p:Math.round(ITEMS[ik].p*2*.7/10)*10,o:ITEMS[ik].p*2});
  return out.filter((d,i,a)=>a.findIndex(x=>x.n===d.n)===i)}
 const bought=()=>(META.deal&&META.deal.d===today())?META.deal.b:[];
 const itemIco=k=>`<span class="itico" style="--c:${ITEMS[k].c}"><svg viewBox="0 0 24 24">${AI[ITEMS[k].ic]}</svg></span>`;
@@ -2088,7 +2088,7 @@ V.store=function(){const ds=deals(),bb=bought();return `<div class="bar lobby"><
 ${(()=>{const fb=(META.fb&&META.fb.d===today())?META.fb.n:0;return `<div class="panel"><div class="sec"><span class="ribbon">신화 조각</span><small class="soft">신화 스킨 해금 재료 · 하루 3개까지</small></div><div class="srow"><span class="itico" style="--c:#c9661a">${ICO.frag}</span><div style="flex:1"><b>신화 조각 1개</b><p class="soft">오늘 ${fb}/3 구매 · 보유 ${META.frag||0}</p></div><button class="btn" data-a="buyfrag" ${fb>=3||META.shards<FRAGP?'disabled':''}>${ICO.shard}${FRAGP}</button></div><div class="srow"><span class="itico" style="--c:#c9661a">${ICO.frag}</span><div style="flex:1"><b>신화 조각 꾸러미</b><p class="soft">신화 조각 10개 · 정식 출시 후</p></div><button class="btn alt" disabled>₩4,900</button></div></div>`})()}<div class="panel"><div class="sec"><span class="ribbon">원정 보급품</span><small class="soft">다음 원정 시작 때 1개씩 자동 사용</small></div>${Object.keys(ITEMS).map((k,i)=>{const it=ITEMS[k];return `<div class="srow">${itemIco(k)}<div style="flex:1"><b>${it.n}</b> <span class="lv">보유 ${META.items[k]||0}</span><p class="soft">${it.d}</p></div><button class="btn alt" data-a="buyitem" data-i="${i}" ${META.shards<it.p?'disabled':''}>${ICO.shard}${it.p}</button></div>`}).join('')}</div>
 <div class="panel"><div class="sec"><span class="ribbon">별조각 충전</span><small class="soft">정식 출시 버전에서 열려요</small></div>${PACKS.map(([n,a,w])=>`<div class="srow"><span class="itico" style="--c:#6a4ab8"><svg viewBox="0 0 24 24">${ICO.shard.replace(/<\/?svg[^>]*>/g,'')}</svg></span><div style="flex:1"><b>${n}</b><p class="soft">별조각 ${a}개 <em class="fb">첫 구매 2배</em></p></div><button class="btn alt" disabled>${w}</button></div>`).join('')}<div class="srow"><span class="itico" style="--c:#2a8fd8"><svg viewBox="0 0 24 24">${AI.star}</svg></span><div style="flex:1"><b>광고 보고 받기</b><p class="soft">하루 3번 · 별조각 20개</p></div><button class="btn alt" disabled>준비 중</button></div></div></div>`};
 function useItems(){const used=[];for(const k in ITEMS){if((META.items[k]||0)<1)continue;META.items[k]--;used.push(ITEMS[k].n);
- if(k==='potkit'){gainPot('heal');gainPot(pick(PK))}
+ if(k==='potkit'){gainPot('heal');gainPot('heal')}
  if(k==='purse')S.gold+=100;
  if(k==='relbox'){const ks=[];for(let j=0;j<8&&ks.length<3;j++){const r=rollRelic();if(r&&!ks.includes(r))ks.push(r)}if(ks.length)S.relpick=ks}
  if(k==='hammer')shuf(S.deck.filter(c=>!c.up)).slice(0,2).forEach(c=>c.up=true)}
@@ -4583,7 +4583,7 @@ try{H.mage.p=H.mage.p.replace('몸은 약하지만 주문 한 방이 큽니다.'
 /* ===== v76 영웅 화면: 필살기 설명 칸을 넓게 ===== */
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('.hp2 .hc2 .ultinfo').forEach(u=>{const hc=u.closest('.hc2');if(hc){u.classList.add('wide');hc.after(u)}})}catch(_){}return x}}
 /* ===== v77 버전 표시 (설정 맨 아래) ===== */
-const GAME_VER='v78',GAME_DATE='2026.12.09';
+const GAME_VER='v79',GAME_DATE='2026.12.09';
 {const _mh=modalH;modalH=function(){const h=_mh();if(!MOD||MOD.m!=='opts'||!h)return h;const i=h.lastIndexOf('</div></div>');
   const line=`<p class="verline">게임 버전 <b>${GAME_VER}</b> · ${GAME_DATE}<span id="appver"></span></p>`;
   setTimeout(()=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(P&&P.getInfo)P.getInfo().then(x=>{const e=document.getElementById('appver');if(e&&x)e.textContent=` · 앱 ${x.version}`}).catch(()=>{})}catch(_){}},50);
@@ -4593,7 +4593,7 @@ globalThis.NATAD=()=>!!(window.PagapNative&&typeof PagapNative.adShow==='functio
 globalThis.NATPAY=()=>!!(window.PagapNative&&typeof PagapNative.iapBuy==='function');
 {const IAP=[
  {id:'remove_ads',n:'광고 제거',d:'광고 없이 보상을 바로 받아요 · 영구',fp:'₩3,900',once:1,ic:'noad',c:'#2a7ad8'},
- {id:'starter_pack',n:'초보자 패키지',d:'별조각 300 · 신화 조각 3 · 단약 꾸러미 2 · 유물 선택권 1',fp:'₩2,500',once:1,ic:'gift',c:'#c8323c'},
+ {id:'starter_pack',n:'초보자 패키지',d:'별조각 300 · 신화 조각 3 · 단약 꾸러미 2 · 금화 주머니 2',fp:'₩2,500',once:1,ic:'gift',c:'#c8323c'},
  {id:'shards_s',n:'별조각 한 줌',d:'별조각 120개',sh:120,fp:'₩1,100',ic:'shard',c:'#6a4ab8'},
  {id:'shards_m',n:'별조각 주머니',d:'별조각 400개',sh:400,fp:'₩3,300',ic:'shard',c:'#6a4ab8'},
  {id:'shards_l',n:'별조각 상자',d:'별조각 760개',sh:760,fp:'₩5,900',ic:'shard',c:'#6a4ab8'},
@@ -4609,7 +4609,7 @@ globalThis.NATPAY=()=>!!(window.PagapNative&&typeof PagapNative.iapBuy==='functi
   let msg=it.n+' 지급!';
   if(it.sh){META.iapFirst=META.iapFirst||{};const x2=!META.iapFirst[id];META.iapFirst[id]=1;const a=it.sh*(x2?2:1);META.shards+=a;msg=`별조각 +${a}${x2?' (첫 구매 2배!)':''}`}
   if(it.fr){META.frag=(META.frag||0)+it.fr;msg=`신화 조각 +${it.fr}`}
-  if(id==='starter_pack'){META.shards+=300;META.frag=(META.frag||0)+3;META.items=META.items||{};META.items.potkit=(META.items.potkit||0)+2;META.items.relbox=(META.items.relbox||0)+1;msg='초보자 패키지 지급!'}
+  if(id==='starter_pack'){META.shards+=300;META.frag=(META.frag||0)+3;META.items=META.items||{};META.items.potkit=(META.items.potkit||0)+2;META.items.purse=(META.items.purse||0)+2;msg='초보자 패키지 지급!'}
   if(id==='remove_ads')msg='광고 제거 완료! 이제 보상을 바로 받아요';
   saveMeta();try{sfx('relic')}catch(_){}toast(msg,2600);render()}
  window.__iapPrices=j=>{try{PR=JSON.parse(j)||{}}catch(_){PR={}}if(!S&&M==='store')render()};
@@ -4636,6 +4636,9 @@ globalThis.NATPAY=()=>!!(window.PagapNative&&typeof PagapNative.iapBuy==='functi
   window.__adRes=(kk,ok)=>fin(+ok===1?true:(+ok===2?0:null));
   try{PagapNative.adShow(String(k).replace(/[^a-z]/gi,''))}catch(_){fin(false)}};
 }
+/* ===== v79 유물 선택권은 출석 보상 전용 (별조각으로 판매하지 않음) ===== */
+{const _bi=A.buyitem;A.buyitem=function(i){if(Object.keys(ITEMS)[i]==='relbox')return;return _bi.apply(this,arguments)};
+ const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!S&&M==='store')document.querySelectorAll('#app .panel').forEach(pn=>{const rb=pn.querySelector('.ribbon');if(rb&&rb.textContent.trim()==='특별 상품')pn.remove()});document.querySelectorAll('#app .srow').forEach(r=>{const b=r.querySelector('[data-a="buyitem"]');if(b&&Object.keys(ITEMS)[+b.dataset.i]==='relbox'){const own=(META.items&&META.items.relbox)||0;if(own>0){b.remove();const t=document.createElement('small');t.className='soft';t.textContent='출석 보상';r.appendChild(t)}else r.remove()}})}catch(_){}return x}}
 /* ===== v74 수묵 테마 고정 · 톱니바퀴 설정 아이콘 · 썸네일 새 배경 ===== */
 {try{if(OPT.theme!=='ink'){OPT.theme='ink';ls.set(OKEY,OPT)}applyTheme()}catch(_){}
  ICO.gear='<svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.2 0 1.8l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8c-.1-.6-.1-1.2 0-1.8l-2-1.8L5.5 3.6l2.5.9c.5-.4 1.1-.7 1.7-.9z" fill="currentColor" transform="translate(0 2) scale(1 .9)"/><circle cx="12" cy="11.9" r="3.2" fill="#2a121c"/></svg>';
