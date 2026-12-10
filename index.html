@@ -4583,7 +4583,7 @@ try{H.mage.p=H.mage.p.replace('몸은 약하지만 주문 한 방이 큽니다.'
 /* ===== v76 영웅 화면: 필살기 설명 칸을 넓게 ===== */
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('.hp2 .hc2 .ultinfo').forEach(u=>{const hc=u.closest('.hc2');if(hc){u.classList.add('wide');hc.after(u)}})}catch(_){}return x}}
 /* ===== v77 버전 표시 (설정 맨 아래) ===== */
-const GAME_VER='v79',GAME_DATE='2026.12.09';
+const GAME_VER='v80',GAME_DATE='2026.12.09';
 {const _mh=modalH;modalH=function(){const h=_mh();if(!MOD||MOD.m!=='opts'||!h)return h;const i=h.lastIndexOf('</div></div>');
   const line=`<p class="verline">게임 버전 <b>${GAME_VER}</b> · ${GAME_DATE}<span id="appver"></span></p>`;
   setTimeout(()=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(P&&P.getInfo)P.getInfo().then(x=>{const e=document.getElementById('appver');if(e&&x)e.textContent=` · 앱 ${x.version}`}).catch(()=>{})}catch(_){}},50);
@@ -4625,7 +4625,7 @@ globalThis.NATPAY=()=>!!(window.PagapNative&&typeof PagapNative.iapBuy==='functi
  const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!S&&M==='store'){const app=document.getElementById('app');
    app.querySelectorAll('.panel').forEach(pn=>{if(pn.classList.contains('iappanel'))return;if(/별조각 충전/.test(pn.textContent))pn.remove()});
    app.querySelectorAll('.srow').forEach(r=>{if(!r.classList.contains('iaprow')&&/신화 조각 꾸러미/.test(r.textContent))r.remove()});
-   if(!app.querySelector('.iappanel')){const host=app.querySelector('.wrap')||app;const pans=host.querySelectorAll(':scope>.panel');const d=document.createElement('div');d.innerHTML=storePanel();const el=d.firstChild;if(pans[1])pans[1].after(el);else host.appendChild(el)}}}catch(_){}return x};
+   if(NATPAY()&&!app.querySelector('.iappanel')){const host=app.querySelector('.wrap')||app;const pans=host.querySelectorAll(':scope>.panel');const d=document.createElement('div');d.innerHTML=storePanel();const el=d.firstChild;if(pans[1])pans[1].after(el);else host.appendChild(el)}}}catch(_){}return x};
  /* 보상형 광고: 앱에서는 진짜(테스트) 광고, 웹에서는 기존 3초 대기 화면 */
  const _show=AD.show;AD.show=function(k,cb){if(!NATAD())return _show.apply(this,arguments);
   if(AD.left(k)<=0){sfx('err');return toast('오늘은 더 볼 수 없어요')}if(META.noads){AD.use(k);return cb()}
